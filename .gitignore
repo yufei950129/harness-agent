@@ -1,0 +1,75 @@
+# Build and Release Folders
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+
+# Other files and folders
+.settings/
+
+# Executables
+*.swf
+*.air
+*.ipa
+*.apk
+
+# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
+# should NOT be excluded as they contain compiler settings and other important
+# information for Eclipse / Flash Builder.
+/target/
+/.agentscope/workspace/alice/memory/.consolidation_state
+/.gitattributes
+/.idea/.gitignore
+/.agentscope/workspace/alice/memory/2026-06-14.md
+/.agentscope/workspace/agents/note-taker/tasks/_sweep.marker
+/.agentscope/workspace/agents/sqjz-worker/tasks/_sweep.marker
+/.idea/claudeCodeTabState.xml
+/.idea/compiler.xml
+/.agentscope/workspace/alice/agents/note-taker/sessions/demo-session.jsonl
+/.agentscope/workspace/alice/agents/note-taker/sessions/demo-session.log.jsonl
+/.agentscope/workspace/alice/agents/sqjz-worker/sessions/demo-session.log.jsonl
+/.idea/encodings.xml
+/HELP.md
+/.idea/jarRepositories.xml
+/.mvn/wrapper/maven-wrapper.properties
+/.agentscope/workspace/alice/MEMORY.md
+/.idea/misc.xml
+/mvnw
+/mvnw.cmd
+/.agentscope/workspace/alice/agents/note-taker/sessions/sessions.json
+/.agentscope/workspace/alice/agents/sqjz-worker/sessions/sessions.json
+/.idea/vcs.xml
+/.agentscope/workspace/alice/社区矫正日常谈话记录表.md
+/.agentscope/workspace/alice/社区矫正谈话笔录模板.md
+/doc/
+/harness-server/target/
+/harness-plugins/target/
+/harness-kernel/target/
+/harness-spi/target/
+
+# Maven build output (any module)
+target/
+*.class
+
+# Local secrets and runtime data
+.env
+.env.*
+!.env.example
+*.log
+/.mvn-local-repo/
+/.work/
+/.workbuddy/
+/.agentscope/data/
+/harness-server/.agentscope/
+/frontend/.cdp/
+/frontend/.diag/
+/frontend/fs-shot.png
+/.gitignore.bak-*
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Maven Wrapper required by Dockerfile and reproducible local builds
+!/mvnw
+!/mvnw.cmd
+!/.mvn/wrapper/maven-wrapper.properties

@@ -1,0 +1,141 @@
+spring:
+  application:
+    name: HarnessAgent
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/harness}
+    driver-class-name: org.postgresql.Driver
+    username: ${SPRING_DATASOURCE_USERNAME:harness}
+    password: ${SPRING_DATASOURCE_PASSWORD:harness}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:harnessredis}
+      database: ${REDIS_DATABASE:0}
+      timeout: 3s
+
+server:
+  port: 8080
+
+# Harness 装配配置（标准模式 + 工具流水线 + 轨迹日志）
+harness:
+  mode: standard                 # 运行模式：standard 全量工具组合（所有注册的 ToolProvider） / ptc 程序化工具调用（Programmatic Tool Call） / minimal 仅 shell 与文件编辑两个基础工具 / creative 运行时动态组合插件（MVP 仅启用 standard）
+  agent-name: deepseek-harness   # Agent 名称（用于会话标识与日志）
+  sys-prompt: 你是肥鱼一个AI助手,名字是随便起的，活是认真干的。可以帮助用户完成日常办公,数据分析,绘制思维导图等。  # 系统提示词，注入到每次对话开头
+  workspace-dir: ${HARNESS_WORKSPACE_DIR:/data/workspace}       # 共享工作区目录（多副本挂载同一卷）
+  workspace-root: ${HARNESS_WORKSPACE_ROOT:/data/workspaces}     # 工作区根目录
+  state-dir: ${HARNESS_STATE_DIR:/data/state}                    # 本地模式状态目录；分布式模式使用 PostgreSQL
+  trajectory-dir: ${HARNESS_TRAJECTORY_DIR:/data/trajectory}    # 兼容旧配置；新部署使用 PostgreSQL
+  change-dir: ${HARNESS_CHANGE_DIR:/data/changes}                # 兼容旧配置；新部署使用 PostgreSQL
+  max-iters: ${HARNESS_MAX_ITERS:50} # 最大执行轮数（单次任务最多迭代次数）
+  compaction-trigger: 60         # 上下文压缩触发阈值（消息条数达到该值即触发；token 超限另行触发）
+  compaction-keep: 10            # 压缩后保留的最近消息条数
+  compaction-reserved: 8000      # 压缩预留的上下文余量（token），给输出与系统提示留空间；越大越早触发
+  # 可选沙箱：none（默认，本地执行） / docker（需要 Docker Desktop 或 Docker Engine）
+  sandbox:
+    type: docker
+    docker:
+      image: harness-sandbox:latest # 本地构建：docker build -t harness-sandbox:latest docker/sandbox（Python + Node + 中文字体 + 常用工具）
+      workspace-root: /workspace
+      network: bridge               # none 更安全；需要联网安装依赖时用 bridge
+      memory-mb: 2048
+      cpu-count: 2
+      isolation-scope: SESSION      # 每个会话使用独立容器，避免同一用户不同对话之间共享文件
+      workspace-projection-enabled: true #（宿主工作区投影） 是否把宿主机的工作区目录投影（挂载）到容器内。开启后，agent 在容器里创建/修改的文件能同步回宿主机，方便调试和持久化；关闭则容器内文件操作与宿主隔离。
+      snapshot-dir: minio          #（快照存储） 非空即启用快照；实际对象保存到 MinIO
+  storage:
+    enabled: true
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:harness-artifacts}
+  # Collabora Online（LibreOffice）在线编辑；容器内地址由 docker compose 注入。
+  collabora:
+    # 本地 IDE 默认连接 docker compose 启动的本机 Collabora；无服务时前端会回退到快速预览。
+    enabled: ${COLLABORA_ENABLED:true}
+    discovery-url: ${COLLABORA_DISCOVERY_URL:http://localhost:9980/hosting/discovery}
+    public-url: ${COLLABORA_PUBLIC_URL:}
+    # 本地开发浏览器直接连 Collabora，绕开 Vite 对 WebSocket 的代理兼容问题。
+    browser-base-url: ${COLLABORA_BROWSER_BASE_URL:http://localhost:9980}
+    wopi-base-url: ${COLLABORA_WOPI_BASE_URL:http://host.docker.internal:8080/api/wopi}
+    token-secret: ${COLLABORA_WOPI_SECRET:}
+    token-ttl-seconds: ${COLLABORA_WOPI_TOKEN_TTL_SECONDS:3600}
+    lock-ttl-seconds: ${COLLABORA_WOPI_LOCK_TTL_SECONDS:1800}
+    max-file-bytes: ${COLLABORA_MAX_FILE_BYTES:52428800}
+  # Fun-ASR-Nano 私有语音识别服务（services/fun-asr-nano）。
+  voice:
+    enabled: ${HARNESS_VOICE_ENABLED:true}
+    base-url: ${HARNESS_VOICE_BASE_URL:http://localhost:8001}
+    service-token: ${HARNESS_VOICE_TOKEN:}
+    connect-timeout-seconds: ${HARNESS_VOICE_CONNECT_TIMEOUT_SECONDS:5}
+    request-timeout-seconds: ${HARNESS_VOICE_REQUEST_TIMEOUT_SECONDS:180}
+    max-audio-bytes: ${HARNESS_VOICE_MAX_AUDIO_BYTES:12582912}
+  auth:
+    secret: ${JWT_SECRET:change-me-to-a-random-secret}
+    expiry-seconds: 86400
+  distributed:
+    enabled: ${HARNESS_DISTRIBUTED_ENABLED:true}                       # 是否启用分布式部署模式；多副本部署时开启，任务由各节点按租约抢占执行
+    local-artifact-scan-enabled: ${HARNESS_LOCAL_ARTIFACT_SCAN_ENABLED:false} # 是否启用本机产物扫描；多副本部署建议关闭，避免每个节点重复扫描本地文件
+    scheduler-lease-seconds: ${HARNESS_SCHEDULER_LEASE_SECONDS:300}   # 调度租约时长（秒），执行期间自动续租，避免长任务被重复接管
+    scheduler-timeout-seconds: ${HARNESS_SCHEDULER_TIMEOUT_SECONDS:1800} # 单次定时任务最长执行时间（秒），默认 30 分钟
+    database-plan-lock-enabled: ${HARNESS_DATABASE_PLAN_LOCK_ENABLED:true} # 是否启用基于数据库的计划模式锁，防止多节点并发执行同一计划
+  durable:
+    enabled: ${HARNESS_DURABLE_ENABLED:true}                          # 是否启用 Durable 执行链路；启用后会话与 Turn 由 PostgreSQL 持久化
+    namespace: ${HARNESS_DURABLE_NAMESPACE:harness}                    # Durable 会话命名空间
+    parallelism: ${HARNESS_DURABLE_PARALLELISM:4}                      # 最大并发执行 Thread 数，0 表示不限制
+    observer-parallelism: ${HARNESS_DURABLE_OBSERVER_PARALLELISM:2}    # 事件观察线程数
+    initialize-schema: ${HARNESS_DURABLE_INITIALIZE_SCHEMA:true}       # 是否自动初始化 Durable 表结构
+    lease-seconds: ${HARNESS_DURABLE_LEASE_SECONDS:30}                 # 执行租约时长（秒）
+    poll-millis: ${HARNESS_DURABLE_POLL_MILLIS:250}                    # 调度轮询间隔（毫秒）
+    release-millis: ${HARNESS_DURABLE_RELEASE_MILLIS:1000}             # 释放执行租约后的延迟（毫秒）
+    recovery-max-retries: ${HARNESS_DURABLE_RECOVERY_MAX_RETRIES:3}    # 失败恢复最大重试次数
+    recovery-initial-delay-millis: ${HARNESS_DURABLE_RECOVERY_INITIAL_DELAY_MILLIS:1000}
+    recovery-max-delay-millis: ${HARNESS_DURABLE_RECOVERY_MAX_DELAY_MILLIS:30000}
+
+# RAG 知识库配置
+rag:
+  milvus:
+    enabled: ${MILVUS_ENABLED:true}
+    uri: ${MILVUS_URI:http://localhost:19530}          # Milvus 向量数据库地址
+    version: v3.0.7                      # 服务端镜像固定使用 Milvus 3.0.7
+    collection-name: knowledge_base_v3   # Collection 名称（类似表名）
+    database-name: default               # Milvus 数据库名
+
+  embedding:
+    provider: ${RAG_EMBEDDING_PROVIDER:local} # local（离线哈希向量）或 dashscope（阿里云语义向量）
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}     # DashScope API Key，从环境变量读取
+      model: text-embedding-v3           # 向量化模型名称
+      dimension: 1024                    # 向量维度（需与模型匹配）
+      endpoint: https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings
+
+  chunk:
+    size: 512                            # 文档分块大小（字符数），每段最多 512 字符
+    overlap: 50                          # 相邻分块重叠字符数，保持语义连贯
+    max-extracted-chars: 5000000         # 单文档最多提取字符数
+
+  retriever:
+    top-k: 5                             # 检索返回最相关的 Top K 条结果
+    score-threshold: 0.3                 # 相似度阈值（0~1），低于此分数的结果被过滤
+
+  index:
+    poll-millis: 2000                    # 多副本后台任务领取间隔
+    initial-delay-millis: 3000
+
+  ocr:
+    enabled: ${RAG_OCR_ENABLED:true}
+    model-dir: ${RAG_OCR_MODEL_DIR:}       # 留空时使用 Jar 内置 PP-OCRv6 模型
+    render-dpi: ${RAG_OCR_RENDER_DPI:200}
+    max-pages: ${RAG_OCR_MAX_PAGES:80}
+    min-confidence: ${RAG_OCR_MIN_CONFIDENCE:0.45}
+    min-text-chars: 120                   # 去除扫描水印后低于该长度时自动 OCR
+    min-recognized-chars: 20              # OCR 正文少于该长度视为未识别成功
+    min-dense-text-chars: 20

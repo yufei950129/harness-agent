@@ -1,0 +1,344 @@
+2026-07-23 20:10:04,762 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 20:10:04,771 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:11,427 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:11,428 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:11,541 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:11,546 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:11,666 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:11,668 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:11,789 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:11,791 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:27,185 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:27,186 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:27,296 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:27,297 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:27,421 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:27,423 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:10:27,548 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:10:27,549 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:19:42,586 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 20:19:42,586 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:27:37,375 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:27:37,376 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:27:37,491 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:27:37,492 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:27:37,609 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:27:37,610 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:27:37,722 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:27:37,724 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:30:29,840 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 20:30:29,843 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyNjEzNH0.JVNABPKJMSIQYhYJAixj_FwnCR5na1qkiJE_jUNB2Dl4qk6SMpygu8MLOqRXlklQ', globalAdmin=false}
+
+2026-07-23 20:33:44,536 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 20:33:44,538 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:34:17,762 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-07-23 20:34:17,762 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:34:17,763 DEBUG access denied, request: GET /v3/console/ai/skills/list, reason: Code: 401, Message: token expired!.
+
+2026-07-23 20:34:17,764 DEBUG access denied, request: GET /v3/console/core/namespace/list, reason: Code: 401, Message: token expired!.
+
+2026-07-23 20:34:19,941 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:34:19,943 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:34:19,974 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-07-23 20:34:19,975 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:42:23,564 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 20:42:23,565 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:43:49,583 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:43:49,584 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:43:49,698 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:43:49,699 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:43:49,818 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:43:49,819 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:43:49,938 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:43:49,945 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:55:05,801 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:55:05,802 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:55:05,912 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:55:05,913 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:55:06,024 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:55:06,025 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:55:06,137 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 20:55:06,138 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 20:56:37,047 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-07-23 20:56:37,047 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:56:37,050 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:56:37,051 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:56:41,934 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-07-23 20:56:41,936 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:56:47,722 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 20:56:47,723 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:56:47,745 DEBUG auth start, request: GET /v3/console/ai/skills/version
+
+2026-07-23 20:56:47,746 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:57:53,270 DEBUG auth start, request: POST /v3/console/ai/skills/offline
+
+2026-07-23 20:57:53,271 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=w}}', action='w'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:57:53,624 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 20:57:53,625 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:57:57,449 DEBUG auth start, request: POST /v3/console/ai/skills/online
+
+2026-07-23 20:57:57,450 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=w}}', action='w'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:57:57,741 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 20:57:57,743 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:58:17,167 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-07-23 20:58:17,168 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:58:34,466 DEBUG auth start, request: GET /v3/console/cs/config/list
+
+2026-07-23 20:58:34,469 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='', name='', type='config', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:58:44,248 DEBUG auth start, request: GET /v3/console/ns/service/list
+
+2026-07-23 20:58:44,249 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='', name='', type='naming', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:58:48,383 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:58:48,384 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:58:50,037 DEBUG auth start, request: GET /v3/console/core/cluster/nodes
+
+2026-07-23 20:58:50,041 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='/v1/core/cluster', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:59:10,853 DEBUG auth start, request: GET /v3/console/plugin/list
+
+2026-07-23 20:59:10,854 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/plugins', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:59:49,828 DEBUG auth start, request: GET /v3/auth/user/list
+
+2026-07-23 20:59:49,829 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/users', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:59:51,232 DEBUG auth start, request: GET /v3/auth/role/list
+
+2026-07-23 20:59:51,233 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/roles', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:59:52,631 DEBUG auth start, request: GET /v3/auth/permission/list
+
+2026-07-23 20:59:52,631 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:59:52,632 DEBUG auth permission: Permission{resource='Resource{namespaceId='null', group='null', name='console/permissions', type='specified', properties={}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:59:52,632 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-07-23 20:59:55,304 DEBUG auth start, request: GET /v3/console/copilot/config
+
+2026-07-23 20:59:55,308 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 20:59:55,320 DEBUG auth start, request: GET /nacos/v3/admin/cs/config
+
+2026-07-23 20:59:55,430 DEBUG auth start, request: GET /nacos/v3/admin/cs/config
+
+2026-07-23 20:59:55,537 DEBUG auth start, request: GET /nacos/v3/admin/cs/config
+
+2026-07-23 20:59:55,648 DEBUG auth start, request: GET /nacos/v3/admin/cs/config
+
+2026-07-23 21:00:28,271 DEBUG auth start, request: GET /v3/console/ai/mcp/list
+
+2026-07-23 21:00:28,272 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={aiType=mcp, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:29,417 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:29,417 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:31,989 DEBUG auth start, request: GET /v3/console/ai/a2a/list
+
+2026-07-23 21:00:31,990 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={aiType=agent, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:32,952 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:32,953 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:41,795 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:41,796 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:41,801 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:41,803 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:42,867 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:42,869 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:42,875 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:42,877 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:48,834 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:48,835 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:48,842 DEBUG auth start, request: GET /v3/console/ai/agentspecs/list
+
+2026-07-23 21:00:48,843 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:50,723 DEBUG auth start, request: GET /v3/console/ai/agentspecs
+
+2026-07-23 21:00:50,724 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:00:50,793 DEBUG auth start, request: GET /v3/console/ai/agentspecs/version
+
+2026-07-23 21:00:50,794 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:01:23,642 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-07-23 21:01:23,644 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:01:25,356 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 21:01:25,357 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:01:25,381 DEBUG auth start, request: GET /v3/console/ai/skills/version
+
+2026-07-23 21:01:25,383 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:01:46,698 DEBUG auth start, request: PUT /v3/console/ai/skills/scope
+
+2026-07-23 21:01:46,699 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=w}}', action='w'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:01:46,739 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 21:01:46,741 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:01:49,593 DEBUG auth start, request: PUT /v3/console/ai/skills/scope
+
+2026-07-23 21:01:49,594 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=w}}', action='w'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:01:49,623 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 21:01:49,624 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:02:03,806 DEBUG auth start, request: PUT /v3/console/ai/skills/labels
+
+2026-07-23 21:02:03,807 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=w}}', action='w'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:02:04,089 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 21:02:04,094 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:02:14,046 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 21:02:14,046 DEBUG auth start, request: GET /v3/console/core/namespace/list
+
+2026-07-23 21:02:14,047 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:02:14,048 DEBUG API is identity only, skip validate authority, request: GET /v3/console/core/namespace/list
+
+2026-07-23 21:02:14,072 DEBUG auth start, request: GET /v3/console/ai/skills/version
+
+2026-07-23 21:02:14,073 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='amap-lbs-skill', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:03:06,325 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 21:03:06,326 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODAyNH0.4rugO702MMsGS8TmjFK7x5y7OcpjbAbaJwnvAL9iEulPQ1lMUxbrRlVJezAA2Fl3', globalAdmin=false}
+
+2026-07-23 21:03:14,724 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 21:03:14,725 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyOTc5NH0.AWOZ8GOPACybwlPuWAP8dznzYJKE3it3n2ws3Me160EXwiM9x2pvHWWbM8yBURYy', globalAdmin=false}
+
+2026-07-23 21:03:20,473 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 21:03:20,474 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyOTgwMH0.IJ9zGLknwbn_4kUbAKvX6uT7MwtqJETXYlR1gqxCl0_woD1-D-3iyNDZHWd-_mcA', globalAdmin=false}
+
+2026-07-23 21:04:09,599 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 21:04:09,600 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='find-skills', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyOTgwMH0.IJ9zGLknwbn_4kUbAKvX6uT7MwtqJETXYlR1gqxCl0_woD1-D-3iyNDZHWd-_mcA', globalAdmin=false}
+
+2026-07-23 21:04:09,714 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 21:04:09,715 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='find-skills', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyOTgwMH0.IJ9zGLknwbn_4kUbAKvX6uT7MwtqJETXYlR1gqxCl0_woD1-D-3iyNDZHWd-_mcA', globalAdmin=false}
+
+2026-07-23 21:04:09,829 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 21:04:09,830 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='find-skills', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyOTgwMH0.IJ9zGLknwbn_4kUbAKvX6uT7MwtqJETXYlR1gqxCl0_woD1-D-3iyNDZHWd-_mcA', globalAdmin=false}
+
+2026-07-23 21:04:09,943 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/version
+
+2026-07-23 21:04:09,944 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='find-skills', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyOTgwMH0.IJ9zGLknwbn_4kUbAKvX6uT7MwtqJETXYlR1gqxCl0_woD1-D-3iyNDZHWd-_mcA', globalAdmin=false}
+
+2026-07-23 21:07:07,995 DEBUG auth start, request: GET /v3/console/ai/skills/list
+
+2026-07-23 21:07:07,996 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:07:09,985 DEBUG auth start, request: GET /v3/console/ai/skills
+
+2026-07-23 21:07:09,986 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='find-skills', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:07:10,003 DEBUG auth start, request: GET /v3/console/ai/skills/version
+
+2026-07-23 21:07:10,004 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='find-skills', type='ai', properties={aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyODA1OX0.fp8PRpudkmh1usu1bwqQFkAOM1TChiSSn2XY0LCoTzJyh6vIY1Ra6tjboIxoAWqB', globalAdmin=false}
+
+2026-07-23 21:13:47,482 DEBUG auth start, request: GET /nacos/v3/admin/ai/skills/list
+
+2026-07-23 21:13:47,483 DEBUG auth permission: Permission{resource='Resource{namespaceId='public', group='DEFAULT_GROUP', name='', type='ai', properties={allowAnonymous=allowAnonymous, aiType=skill, action=r}}', action='r'}, nacosUser: NacosUser{token='eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc4NDgyOTgwMH0.IJ9zGLknwbn_4kUbAKvX6uT7MwtqJETXYlR1gqxCl0_woD1-D-3iyNDZHWd-_mcA', globalAdmin=false}
+

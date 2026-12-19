@@ -1,0 +1,5 @@
+{"timestamp":"2026-07-23T12:57:53.303Z","operator":"nacos","resource_type":"skill","resource_id":"amap-lbs-skill","version":"2.0.0","operation":"OFFLINE_VERSION","status":"SUCCESS","ip":"-"}
+{"timestamp":"2026-07-23T12:57:57.485Z","operator":"nacos","resource_type":"skill","resource_id":"amap-lbs-skill","version":"2.0.0","operation":"ONLINE_VERSION","status":"SUCCESS","ip":"-"}
+{"timestamp":"2026-07-23T13:01:46.722Z","operator":"nacos","resource_type":"skill","resource_id":"amap-lbs-skill","operation":"UPDATE_SCOPE","status":"SUCCESS","ip":"-","ext":"scope=PRIVATE"}
+{"timestamp":"2026-07-23T13:01:49.605Z","operator":"nacos","resource_type":"skill","resource_id":"amap-lbs-skill","operation":"UPDATE_SCOPE","status":"SUCCESS","ip":"-","ext":"scope=PUBLIC"}
+{"timestamp":"2026-07-23T13:02:03.831Z","operator":"nacos","resource_type":"skill","resource_id":"amap-lbs-skill","operation":"UPDATE_LABELS","status":"SUCCESS","ip":"-"}

@@ -1,0 +1,277 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD:-harnessredis}
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-harnessredis}
+      TZ: Asia/Shanghai
+    volumes:
+      - redis-data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: harness
+      POSTGRES_USER: harness
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-harness}
+      TZ: Asia/Shanghai
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harness -d harness"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: harness-agent-backend:latest
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/harness
+      SPRING_DATASOURCE_USERNAME: harness
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-harness}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-harnessredis}
+      HARNESS_DISTRIBUTED_ENABLED: "true"
+      HARNESS_DURABLE_ENABLED: "true"
+      HARNESS_DURABLE_NAMESPACE: "harness"
+      HARNESS_DURABLE_INITIALIZE_SCHEMA: "true"
+      HARNESS_WORKSPACE_DIR: /data/workspace
+      HARNESS_WORKSPACE_ROOT: /data/workspaces
+      HARNESS_STATE_DIR: /data/state
+      HARNESS_MODEL_API_KEY: ${HARNESS_MODEL_API_KEY:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      RAG_EMBEDDING_PROVIDER: ${RAG_EMBEDDING_PROVIDER:-local}
+      RAG_OCR_ENABLED: "true"
+      RAG_OCR_RENDER_DPI: ${RAG_OCR_RENDER_DPI:-200}
+      RAG_OCR_MAX_PAGES: ${RAG_OCR_MAX_PAGES:-80}
+      MILVUS_URI: http://milvus-standalone:19530
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      MINIO_BUCKET: ${MINIO_BUCKET:-harness-artifacts}
+      COLLABORA_ENABLED: "true"
+      COLLABORA_DISCOVERY_URL: http://collabora:9980/hosting/discovery
+      COLLABORA_PUBLIC_URL: ${COLLABORA_PUBLIC_URL:-http://localhost}
+      COLLABORA_BROWSER_BASE_URL: ${COLLABORA_PUBLIC_URL:-http://localhost}
+      COLLABORA_WOPI_BASE_URL: http://backend:8080/api/wopi
+      COLLABORA_WOPI_SECRET: ${COLLABORA_WOPI_SECRET:-}
+      HARNESS_VOICE_ENABLED: ${HARNESS_VOICE_ENABLED:-true}
+      HARNESS_VOICE_BASE_URL: ${HARNESS_VOICE_BASE_URL:-http://fun-asr-nano:8000}
+      HARNESS_VOICE_TOKEN: ${ASR_SERVICE_TOKEN:-}
+      HARNESS_VOICE_REQUEST_TIMEOUT_SECONDS: ${HARNESS_VOICE_REQUEST_TIMEOUT_SECONDS:-180}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-random-secret}
+      TZ: Asia/Shanghai
+    volumes:
+      - harness-workspace:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      milvus-standalone:
+        condition: service_healthy
+    deploy:
+      mode: replicated
+      replicas: 2
+      restart_policy:
+        condition: any
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/api/model/options || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+
+  fun-asr-nano:
+    build:
+      context: ./services/fun-asr-nano
+      args:
+        TORCH_INDEX_URL: ${TORCH_INDEX_URL:-https://download.pytorch.org/whl/cpu}
+        TORCH_VERSION: ${TORCH_VERSION:-2.10.0}
+        TORCH_VARIANT: ${TORCH_VARIANT:-+cpu}
+    image: harness-fun-asr-nano:latest
+    environment:
+      HF_HOME: /models/cache
+      HF_ENDPOINT: ${HF_ENDPOINT:-https://huggingface.co}
+      ASR_MODEL_ID: ${ASR_MODEL_ID:-FunAudioLLM/Fun-ASR-Nano-2512-hf}
+      ASR_MODEL_REVISION: ${ASR_MODEL_REVISION:-d93b302ee7fd505e1b3576120fc142fc6f7820e1}
+      ASR_MODEL_PATH: ${ASR_MODEL_PATH:-}
+      ASR_DEVICE: ${ASR_DEVICE:-cpu}
+      ASR_DTYPE: ${ASR_DTYPE:-float32}
+      ASR_THREADS: ${ASR_THREADS:-8}
+      ASR_MAX_NEW_TOKENS: ${ASR_MAX_NEW_TOKENS:-384}
+      ASR_MAX_AUDIO_BYTES: ${ASR_MAX_AUDIO_BYTES:-12582912}
+      ASR_MAX_AUDIO_SECONDS: ${ASR_MAX_AUDIO_SECONDS:-60}
+      ASR_SERVICE_TOKEN: ${ASR_SERVICE_TOKEN:-}
+      TZ: Asia/Shanghai
+    volumes:
+      - fun-asr-model-cache:/models
+    ports:
+      - "127.0.0.1:8001:8000"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\" || exit 1",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 30
+      start_period: 900s
+    restart: unless-stopped
+
+  collabora:
+    image: ${COLLABORA_IMAGE:-collabora/code:26.04.6.2.1}
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      # 同一 aliasgroup 可包含多个受信任 WOPI 源；第二个地址供本机直接调试 Spring Boot。
+      aliasgroup1: http://backend:8080,http://host.docker.internal:8080,http://host.docker.internal:18080
+      DONT_GEN_SSL_CERT: "YES"
+      extra_params: "--o:ssl.enable=false --o:ssl.termination=false --o:num_prespawn_children=4 --o:per_document.max_concurrency=4"
+      TZ: Asia/Shanghai
+    volumes:
+      - collabora-config:/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:9980:9980"
+    mem_limit: 1536m
+    cpus: "2.0"
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+      TZ: Asia/Shanghai
+    volumes:
+      - minio-data:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  milvus-volume-init:
+    image: milvusdb/milvus:v3.0.7
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        uid="$$(id -u milvus)"
+        gid="$$(id -g milvus)"
+        marker="/var/lib/milvus/.milvus-volume-owner-$${uid}-$${gid}"
+        if [ ! -e "$${marker}" ]; then
+          chown -R "$${uid}:$${gid}" /var/lib/milvus
+          touch "$${marker}"
+          chown "$${uid}:$${gid}" "$${marker}"
+        fi
+    volumes:
+      - milvus-data:/var/lib/milvus
+
+  milvus-etcd:
+    image: quay.io/coreos/etcd:v3.5.25
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    volumes:
+      - milvus-etcd-data:/etcd
+    command: etcd -advertise-client-urls=http://milvus-etcd:2379 -listen-client-urls=http://0.0.0.0:2379 --data-dir /etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  milvus-standalone:
+    image: milvusdb/milvus:v3.0.7
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      MINIO_REGION: us-east-1
+      ETCD_ENDPOINTS: milvus-etcd:2379
+      MINIO_ADDRESS: minio:9000
+    volumes:
+      - milvus-data:/var/lib/milvus
+    ports:
+      - "127.0.0.1:19530:19530"
+      - "127.0.0.1:9091:9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 15s
+      start_period: 90s
+      timeout: 10s
+      retries: 10
+    depends_on:
+      milvus-volume-init:
+        condition: service_completed_successfully
+      milvus-etcd:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    image: harness-agent-frontend:latest
+    depends_on:
+      backend:
+        condition: service_healthy
+      collabora:
+        condition: service_started
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  postgres-data:
+  harness-workspace:
+  minio-data:
+  milvus-data:
+  milvus-etcd-data:
+  collabora-config:
+  fun-asr-model-cache:

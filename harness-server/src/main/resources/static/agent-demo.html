@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Demo</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar {
+    background: #fff;
+    border-bottom: 1px solid #e0e3e7;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.toolbar h1 {
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-right: auto;
+}
+
+.toolbar label {
+    font-size: 13px;
+    color: #888;
+    white-space: nowrap;
+}
+
+.toolbar input {
+    padding: 6px 10px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    width: 160px;
+}
+
+.toolbar input:focus {
+    border-color: #667eea;
+}
+
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    gap: 12px;
+}
+
+.empty-state svg {
+    width: 64px;
+    height: 64px;
+    opacity: 0.4;
+}
+
+.message {
+    display: flex;
+    gap: 10px;
+    max-width: 85%;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message.assistant {
+    align-self: flex-start;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.message.user .avatar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.message.assistant .avatar {
+    background: linear-gradient(135deg, #38b2ac 0%, #2c7a7b 100%);
+}
+
+.bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    line-height: 1.65;
+    word-break: break-word;
+    white-space: pre-wrap;
+    font-size: 14px;
+}
+
+.message.user .bubble {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.message.assistant .bubble {
+    background: #fff;
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.tool-block {
+    background: #f0f4ff;
+    border-left: 3px solid #667eea;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 6px 0;
+    font-size: 13px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.tool-block .tool-name {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.tool-block .tool-result {
+    color: #555;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    background: #fff;
+    padding: 6px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.spinner {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px 0;
+}
+
+.spinner span {
+    width: 6px; height: 6px;
+    background: #999;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite both;
+}
+
+.spinner span:nth-child(2) { animation-delay: 0.2s; }
+.spinner span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+}
+
+.input-area {
+    background: #fff;
+    border-top: 1px solid #e0e3e7;
+    padding: 16px 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.input-area textarea {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid #e0e3e7;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    min-height: 42px;
+    max-height: 120px;
+    font-family: inherit;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+}
+
+.input-area textarea:focus {
+    border-color: #667eea;
+}
+
+.btn-send {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-send:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+}
+
+.btn-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+@media (max-width: 640px) {
+    .toolbar { padding: 10px 16px; gap: 10px; flex-wrap: wrap; }
+    .toolbar input { width: 100px; }
+    .chat-container { padding: 12px 10px; }
+    .message { max-width: 92%; }
+    .input-area { padding: 12px 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+    <h1>AgentScope Demo</h1>
+    <label>Session:</label>
+    <input type="text" id="sessionId" placeholder="auto-generate">
+    <label>User:</label>
+    <input type="text" id="userId" value="alice">
+    <button class="btn-send" style="width:auto;height:32px;font-size:13px;padding:0 12px;border-radius:6px;" onclick="clearChat()">清空对话</button>
+</div>
+
+<div class="chat-container" id="chatContainer">
+    <div class="empty-state" id="emptyState">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <p>向 Agent 发送消息开始对话</p>
+    </div>
+</div>
+
+<div class="input-area">
+    <textarea id="chatInput" placeholder="输入消息，按 Enter 发送，Shift+Enter 换行..." rows="1"></textarea>
+    <button class="btn-send" id="sendBtn" onclick="sendMessage()">➤</button>
+</div>
+
+<script>
+const chatContainer = document.getElementById('chatContainer');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+let isStreaming = false;
+
+function getSessionId() {
+    const v = document.getElementById('sessionId').value.trim();
+    return v || (crypto.randomUUID ? crypto.randomUUID() : 'sess-' + Date.now());
+}
+
+function getUserId() {
+    return document.getElementById('userId').value.trim() || 'anonymous';
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Simple Markdown: bold, code
+function formatText(text) {
+    return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code style="background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:13px">$1</code>');
+}
+
+function hideEmptyState() {
+    const es = document.getElementById('emptyState');
+    if (es) es.remove();
+}
+
+function addMessage(role, content) {
+    hideEmptyState();
+
+    const avatarText = role === 'user' ? '你' : 'AI';
+    const msg = document.createElement('div');
+    msg.className = 'message ' + role;
+    msg.innerHTML = '<div class="avatar">' + avatarText + '</div><div class="bubble"></div>';
+    chatContainer.appendChild(msg);
+
+    const bubble = msg.querySelector('.bubble');
+    if (content) {
+        bubble.innerHTML = content;
+    }
+    scrollDown();
+    return { msg, bubble };
+}
+
+function addToolBlock(parentBubble, toolName, result) {
+    const block = document.createElement('div');
+    block.className = 'tool-block';
+    block.innerHTML =
+        '<div class="tool-name"> ' + escapeHtml(toolName) + '</div>' +
+        (result ? '<div class="tool-result">' + escapeHtml(result) + '</div>' : '');
+    if (parentBubble) {
+        parentBubble.appendChild(block);
+    } else {
+        chatContainer.appendChild(block);
+    }
+    scrollDown();
+    return block;
+}
+
+function scrollDown() {
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+chatInput.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+});
+
+chatInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+async function sendMessage() {
+    if (isStreaming) return;
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    chatInput.value = '';
+    chatInput.style.height = 'auto';
+    isStreaming = true;
+    sendBtn.disabled = true;
+
+    addMessage('user', formatText(text));
+
+    // Create assistant message placeholder
+    const { bubble: assistantBubble } = addMessage('assistant', null);
+    assistantBubble.innerHTML = '<div class="spinner"><span></span><span></span><span></span></div>';
+
+    let fullText = '';
+
+    try {
+        const response = await fetch('/api/agent/stream', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: text,
+                sessionId: getSessionId(),
+                userId: getUserId()
+            })
+        });
+
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+
+            let eventType = '';
+            for (const line of lines) {
+                if (line.startsWith('event:')) {
+                    eventType = line.slice(6).trim();
+                } else if (line.startsWith('data:')) {
+                    const data = line.slice(5);
+
+                    if (eventType === 'done') continue;
+
+                    if (eventType === 'text') {
+                        fullText += data;
+                        assistantBubble.innerHTML = formatText(fullText);
+                    } else if (eventType === 'tool_start') {
+                        addToolBlock(assistantBubble, data, null);
+                    } else if (eventType === 'tool_result') {
+                        addToolBlock(assistantBubble, '结果', data);
+                    }
+
+                    scrollDown();
+                }
+            }
+        }
+
+        if (!fullText && assistantBubble.querySelector('.spinner')) {
+            assistantBubble.innerHTML = '<em style="color:#999">(无响应)</em>';
+        }
+    } catch (err) {
+        assistantBubble.innerHTML = '<span style="color:#e53e3e">连接失败: ' + escapeHtml(err.message) + '</span>';
+    } finally {
+        isStreaming = false;
+        sendBtn.disabled = false;
+    }
+}
+
+function clearChat() {
+    chatContainer.innerHTML = '';
+    const es = document.createElement('div');
+    es.className = 'empty-state';
+    es.id = 'emptyState';
+    es.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p>向 Agent 发送消息开始对话</p>';
+    chatContainer.appendChild(es);
+}
+</script>
+</body>
+</html>

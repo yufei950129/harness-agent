@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HarnessAgent 系统架构图</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #f2f6fb;
+      color: #102a43;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 28px 0;
+    }
+    .topbar a {
+      color: #1f6feb;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .print-btn {
+      padding: 7px 14px;
+      border: 1px solid #b8c7da;
+      border-radius: 8px;
+      background: #fff;
+      color: #24425f;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .print-btn:hover { border-color: #7aa2d6; color: #0b4f9c; }
+    .diagram-wrap {
+      max-width: 1480px;
+      margin: 12px auto 30px;
+      padding: 0 20px;
+    }
+    .diagram-card {
+      overflow: hidden;
+      border: 1px solid #d7e2ee;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 14px 42px rgba(27, 54, 93, 0.10);
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .title { fill: url(#titleGrad); font-size: 30px; font-weight: 800; letter-spacing: 0.01em; }
+    .subtitle { fill: #526d87; font-size: 14px; }
+    .badge { fill: #16609e; font-size: 12px; font-weight: 700; }
+    .layer-title { font-size: 15px; font-weight: 800; letter-spacing: 0.01em; }
+    .card-title { fill: #173751; font-size: 15px; font-weight: 700; }
+    .card-text { fill: #52697f; font-size: 12px; }
+    .small-note { fill: #6b7f92; font-size: 11px; }
+    .kernel-title { fill: #0e6655; font-size: 16px; font-weight: 800; }
+    .flow { fill: none; stroke: #4b7bec; stroke-width: 2; marker-end: url(#arrow); }
+    .flow-label { fill: #4c6e9e; font-size: 11.5px; font-weight: 600; }
+    .footer-note { fill: #7b8ea1; font-size: 12px; }
+    @media print {
+      html, body { background: #fff; }
+      .topbar { display: none; }
+      .diagram-wrap { margin: 0; padding: 0; max-width: none; }
+      .diagram-card { border: 0; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/" target="_top">← 返回 HarnessAgent</a>
+    <div class="topbar-actions">
+      <span style="font-size:12px;color:#627d98">系统架构图</span>
+      <button class="print-btn" type="button" onclick="window.print()">打印 / 保存 PDF</button>
+    </div>
+  </div>
+
+  <main class="diagram-wrap">
+    <div class="diagram-card">
+      <svg viewBox="0 0 1460 1010" role="img" aria-label="HarnessAgent 系统架构图">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f8fbff" />
+            <stop offset="100%" stop-color="#eef5fc" />
+          </linearGradient>
+          <linearGradient id="accessGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#eef7ff" />
+            <stop offset="100%" stop-color="#e4f1ff" />
+          </linearGradient>
+          <linearGradient id="appGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0fbf7" />
+            <stop offset="100%" stop-color="#e7f7f0" />
+          </linearGradient>
+          <linearGradient id="extGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7f1ff" />
+            <stop offset="100%" stop-color="#efe7fb" />
+          </linearGradient>
+          <linearGradient id="dataGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff8e9" />
+            <stop offset="100%" stop-color="#fff1d6" />
+          </linearGradient>
+          <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#123b66" />
+            <stop offset="100%" stop-color="#0f766e" />
+          </linearGradient>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#d9e6f4" />
+          </pattern>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b7bec" />
+          </marker>
+          <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#17a673" />
+          </marker>
+          <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#173a5e" flood-opacity="0.10" />
+          </filter>
+        </defs>
+
+        <rect width="1460" height="1010" fill="url(#bgGrad)" />
+        <rect width="1460" height="1010" fill="url(#dots)" opacity="0.45" />
+
+        <!-- Title -->
+        <text x="44" y="48" class="title">HarnessAgent 系统架构图</text>
+        <text x="46" y="76" class="subtitle">基于 AgentScope Java 的智能体平台 · OpenAI / Anthropic / Ollama 多模型兼容 · Durable 执行 · 知识库与在线文档</text>
+        <rect x="1260" y="30" width="160" height="32" rx="16" fill="#e7f4ff" stroke="#b9d7f2" />
+        <text x="1340" y="51" text-anchor="middle" class="badge">源码交付 · 可部署</text>
+
+        <!-- Access layer -->
+        <rect x="40" y="100" width="1380" height="140" rx="18" fill="url(#accessGrad)" stroke="#bed8f0" />
+        <text x="68" y="128" class="layer-title" fill="#155b9c">01 · 用户与接入层</text>
+
+        <g filter="url(#shadow)">
+          <rect x="78" y="145" width="230" height="68" rx="12" fill="#fff" stroke="#9cc5ea" />
+          <rect x="404" y="145" width="350" height="68" rx="12" fill="#fff" stroke="#9cc5ea" />
+          <rect x="846" y="145" width="300" height="68" rx="12" fill="#fff" stroke="#9cc5ea" />
+        </g>
+        <text x="193" y="173" text-anchor="middle" class="card-title">用户浏览器</text>
+        <text x="193" y="195" text-anchor="middle" class="card-text">Chrome / Edge · 桌面端</text>
+
+        <text x="579" y="173" text-anchor="middle" class="card-title">Nginx 反向代理</text>
+        <text x="579" y="195" text-anchor="middle" class="card-text">HTTPS 终止 · 静态资源 · API / WebSocket 转发</text>
+
+        <text x="996" y="173" text-anchor="middle" class="card-title">前端应用 · Vue 3 SPA</text>
+        <text x="996" y="195" text-anchor="middle" class="card-text">对话 · Durable · 智能体 · 知识库 · 我的文档 · 运维</text>
+
+        <path d="M308 179 H398" class="flow" />
+        <path d="M754 179 H840" class="flow" />
+        <text x="1283" y="165" text-anchor="middle" class="small-note">HTTPS / WSS 安全访问</text>
+        <text x="1283" y="184" text-anchor="middle" class="small-note">/api · /browser · /cool · /lool</text>
+        <text x="1283" y="203" text-anchor="middle" class="small-note">HTTPS 证书与反向代理</text>
+
+        <!-- Arrows from access to backend -->
+        <path d="M579 213 V270" class="flow" />
+        <text x="591" y="252" class="flow-label">反向代理 /api、WebSocket</text>
+        <path d="M996 213 V270" class="flow" stroke="#17a673" marker-end="url(#arrowGreen)" />
+        <text x="1008" y="252" class="flow-label" fill="#14845c">REST / SSE 请求</text>
+
+        <!-- Backend container -->
+        <rect x="40" y="275" width="1030" height="395" rx="18" fill="url(#appGrad)" stroke="#b5ddcd" />
+        <text x="68" y="304" class="layer-title" fill="#116c55">02 · 后端应用层 · Spring Boot 3 / Harness Server</text>
+
+        <g filter="url(#shadow)">
+          <rect x="68" y="326" width="225" height="122" rx="12" fill="#fff" stroke="#9bd4c1" />
+          <rect x="307" y="326" width="225" height="122" rx="12" fill="#fff" stroke="#9bd4c1" />
+          <rect x="546" y="326" width="225" height="122" rx="12" fill="#fff" stroke="#9bd4c1" />
+          <rect x="785" y="326" width="255" height="122" rx="12" fill="#fff" stroke="#9bd4c1" />
+        </g>
+        <text x="180" y="355" text-anchor="middle" class="card-title">接入鉴权与系统管理</text>
+        <text x="180" y="378" text-anchor="middle" class="card-text">登录验证码 · JWT 会话</text>
+        <text x="180" y="397" text-anchor="middle" class="card-text">RBAC 用户 / 角色 / 部门 / 菜单</text>
+        <text x="180" y="416" text-anchor="middle" class="card-text">全局模型配置 · 系统提示词</text>
+
+        <text x="419" y="355" text-anchor="middle" class="card-title">对话与 Durable 运行时</text>
+        <text x="419" y="378" text-anchor="middle" class="card-text">Agent 对话 · SSE 流式事件</text>
+        <text x="419" y="397" text-anchor="middle" class="card-text">Durable 会话 / Turn / 恢复 / 审批</text>
+        <text x="419" y="416" text-anchor="middle" class="card-text">并行工具调用 · 定时任务</text>
+
+        <text x="658" y="355" text-anchor="middle" class="card-title">知识与文档服务</text>
+        <text x="658" y="378" text-anchor="middle" class="card-text">知识库 · Milvus 向量检索</text>
+        <text x="658" y="397" text-anchor="middle" class="card-text">RapidOCR Java 扫描件识别</text>
+        <text x="658" y="416" text-anchor="middle" class="card-text">我的文档 · 附件 · WOPI / Collabora</text>
+
+        <text x="917" y="355" text-anchor="middle" class="card-title">智能体与工具编排</text>
+        <text x="917" y="378" text-anchor="middle" class="card-text">HarnessAgent · AgentFactory</text>
+        <text x="917" y="397" text-anchor="middle" class="card-text">Skills · MCP · 子智能体 · 工具流水线</text>
+        <text x="917" y="416" text-anchor="middle" class="card-text">HostExportSandbox · 产物导出</text>
+
+        <rect x="68" y="470" width="972" height="112" rx="12" fill="#eef9f5" stroke="#8fceb8" stroke-dasharray="6 4" />
+        <text x="554" y="497" text-anchor="middle" class="kernel-title">Harness Kernel · Harness SPI · Harness Plugins</text>
+        <text x="554" y="522" text-anchor="middle" class="card-text">AgentFactory · 上下文压缩 · 权限策略 · 工具注册 · 模型抽象</text>
+        <text x="554" y="546" text-anchor="middle" class="card-text">ModelProvider：OpenAI / Anthropic / Ollama（含 DeepSeek / DashScope 兼容）</text>
+        <text x="554" y="566" text-anchor="middle" class="small-note">ModelProvider · ToolProvider · PermissionPolicyProvider · SkillConfigProvider · McpConfigProvider</text>
+
+        <!-- External services -->
+        <rect x="1090" y="275" width="330" height="395" rx="18" fill="url(#extGrad)" stroke="#d9c7f4" />
+        <text x="1118" y="304" class="layer-title" fill="#6842a1">03 · 模型与外部服务</text>
+
+        <g filter="url(#shadow)">
+          <rect x="1114" y="325" width="282" height="75" rx="12" fill="#fff" stroke="#cfb8ee" />
+          <rect x="1114" y="412" width="282" height="75" rx="12" fill="#fff" stroke="#cfb8ee" />
+          <rect x="1114" y="499" width="282" height="75" rx="12" fill="#fff" stroke="#cfb8ee" />
+          <rect x="1114" y="586" width="282" height="72" rx="12" fill="#fff" stroke="#cfb8ee" />
+        </g>
+        <text x="1255" y="352" text-anchor="middle" class="card-title">AI 模型接口</text>
+        <text x="1255" y="374" text-anchor="middle" class="card-text">OpenAI Chat Completions</text>
+        <text x="1255" y="392" text-anchor="middle" class="card-text">Anthropic Messages · Ollama API</text>
+
+        <text x="1255" y="439" text-anchor="middle" class="card-title">Collabora Online</text>
+        <text x="1255" y="461" text-anchor="middle" class="card-text">LibreOffice 在线编辑 · WOPI</text>
+        <text x="1255" y="478" text-anchor="middle" class="card-text">/browser · /cool · /lool WebSocket</text>
+
+        <text x="1255" y="526" text-anchor="middle" class="card-title">Fun-ASR-Nano</text>
+        <text x="1255" y="548" text-anchor="middle" class="card-text">语音输入转写（可选服务）</text>
+        <text x="1255" y="565" text-anchor="middle" class="card-text">本地 CPU / GPU 或远程映射</text>
+
+        <text x="1255" y="612" text-anchor="middle" class="card-title">MCP 服务 / Git 技能仓库</text>
+        <text x="1255" y="634" text-anchor="middle" class="card-text">工具扩展 · 技能加载 · 外部能力</text>
+
+        <!-- Backend to external arrows -->
+        <path d="M1070 390 H1092 V362 H1108" class="flow" stroke="#8b5cf6" marker-end="url(#arrow)" />
+        <path d="M1070 440 H1088 V449 H1108" class="flow" stroke="#8b5cf6" />
+        <path d="M1070 494 H1093 V536 H1108" class="flow" stroke="#8b5cf6" />
+        <path d="M1070 550 H1088 V622 H1108" class="flow" stroke="#8b5cf6" />
+
+        <!-- Data layer -->
+        <rect x="40" y="700" width="1380" height="255" rx="18" fill="url(#dataGrad)" stroke="#efd39a" />
+        <text x="68" y="728" class="layer-title" fill="#9a6300">04 · 数据与基础设施层</text>
+
+        <!-- Backend to data arrows -->
+        <path d="M190 672 V752" class="flow" stroke="#d49b2c" marker-end="url(#arrow)" />
+        <path d="M440 672 V752" class="flow" stroke="#d49b2c" marker-end="url(#arrow)" />
+        <path d="M685 672 V752" class="flow" stroke="#d49b2c" marker-end="url(#arrow)" />
+        <path d="M940 672 V752" class="flow" stroke="#d49b2c" marker-end="url(#arrow)" />
+        <path d="M1230 672 V752" class="flow" stroke="#d49b2c" marker-end="url(#arrow)" />
+
+        <g filter="url(#shadow)">
+          <rect x="68" y="758" width="244" height="142" rx="12" fill="#fff" stroke="#e9c987" />
+          <rect x="328" y="758" width="224" height="142" rx="12" fill="#fff" stroke="#e9c987" />
+          <rect x="568" y="758" width="234" height="142" rx="12" fill="#fff" stroke="#e9c987" />
+          <rect x="818" y="758" width="244" height="142" rx="12" fill="#fff" stroke="#e9c987" />
+          <rect x="1078" y="758" width="304" height="142" rx="12" fill="#fff" stroke="#e9c987" />
+        </g>
+        <text x="190" y="788" text-anchor="middle" class="card-title">PostgreSQL 17</text>
+        <text x="190" y="812" text-anchor="middle" class="card-text">用户 / 权限 / 会话</text>
+        <text x="190" y="831" text-anchor="middle" class="card-text">Durable / 定时任务 / 轨迹</text>
+        <text x="190" y="850" text-anchor="middle" class="card-text">模型配置 · 业务持久化</text>
+
+        <text x="440" y="788" text-anchor="middle" class="card-title">Redis 7</text>
+        <text x="440" y="812" text-anchor="middle" class="card-text">登录会话缓存</text>
+        <text x="440" y="831" text-anchor="middle" class="card-text">权限刷新 · 文档编辑锁</text>
+
+        <text x="685" y="788" text-anchor="middle" class="card-title">MinIO</text>
+        <text x="685" y="812" text-anchor="middle" class="card-text">产物与附件对象</text>
+        <text x="685" y="831" text-anchor="middle" class="card-text">会话文件 · 沙箱快照</text>
+
+        <text x="940" y="788" text-anchor="middle" class="card-title">Milvus + etcd</text>
+        <text x="940" y="812" text-anchor="middle" class="card-text">知识库向量索引</text>
+        <text x="940" y="831" text-anchor="middle" class="card-text">语义检索 · 元数据协调</text>
+
+        <text x="1230" y="788" text-anchor="middle" class="card-title">Docker 沙箱 · harness-sandbox</text>
+        <text x="1230" y="812" text-anchor="middle" class="card-text">独立容器执行 shell / Python</text>
+        <text x="1230" y="831" text-anchor="middle" class="card-text">工作区导出 · 产物回写</text>
+        <text x="1230" y="850" text-anchor="middle" class="card-text">按会话隔离 · 状态自愈</text>
+
+        <text x="730" y="990" text-anchor="middle" class="footer-note">数据流：浏览器 → Nginx（HTTPS/WSS）→ Vue 前端 / Spring Boot API → HarnessAgent → 模型接口与工具 → 数据与外部服务</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

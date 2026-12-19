@@ -1,0 +1,135 @@
+:root {
+  /* —— 深空科技设计令牌 —— */
+  --m-bg: #070a12;
+  --m-bg-2: #0c1120;
+  --m-bg-3: #121a2e;
+  --m-surface: rgba(255, 255, 255, 0.04);
+  --m-surface-2: rgba(255, 255, 255, 0.07);
+  --m-border: rgba(255, 255, 255, 0.08);
+  --m-border-strong: rgba(255, 255, 255, 0.16);
+
+  --m-text-1: #eaf0fa;
+  --m-text-2: #9aa6bc;
+  --m-text-3: #64708a;
+
+  --m-primary: #6c7bff;
+  --m-primary-2: #38bdf8;
+  --m-accent: #22d3ee;
+  --m-warm: #f59e0b;
+  --m-success: #34d399;
+  --m-danger: #f87171;
+
+  --m-gradient: linear-gradient(135deg, #6c7bff 0%, #38bdf8 100%);
+  --m-radius: 14px;
+  --m-radius-lg: 20px;
+
+  --m-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 40px rgba(0, 0, 0, 0.35);
+  --m-glow: 0 0 0 1px rgba(108, 123, 255, 0.28), 0 10px 40px rgba(108, 123, 255, 0.14);
+
+  --m-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --m-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 深空页面容器：拉满内容区、居中限宽 */
+.page-shell {
+  min-height: 100%;
+  margin: -20px;
+  padding: 28px 32px 40px;
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(108, 123, 255, 0.16), transparent 60%),
+    radial-gradient(900px 480px at 92% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+    var(--m-bg);
+  color: var(--m-text-1);
+}
+
+/* 浅色变体：技能 / 自定义智能体页面使用 */
+.page-shell--light {
+  --m-bg: #f6f7fb;
+  --m-bg-2: #ffffff;
+  --m-bg-3: #eef1f6;
+  --m-surface: #ffffff;
+  --m-surface-2: #f3f5fa;
+  --m-border: #e8ecf3;
+  --m-border-strong: #d9e0ec;
+  --m-text-1: #1f2937;
+  --m-text-2: #5b6779;
+  --m-text-3: #98a2b3;
+  --m-primary: #0d9488;
+  --m-primary-2: #10b981;
+  --m-accent: #0d9488;
+  --m-warm: #d97706;
+  --m-success: #16a34a;
+  --m-danger: #ef4444;
+  --m-gradient: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
+  --m-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 32px rgba(16, 24, 40, 0.06);
+  --m-glow: 0 0 0 1px rgba(13, 148, 136, 0.2), 0 10px 32px rgba(13, 148, 136, 0.1);
+  background:
+    radial-gradient(900px 420px at 10% -6%, rgba(13, 148, 136, 0.06), transparent 60%),
+    radial-gradient(760px 400px at 94% 0%, rgba(16, 185, 129, 0.05), transparent 55%),
+    var(--m-bg);
+}
+
+.page-shell--light .page-title {
+  background: none;
+  color: #16181d;
+  -webkit-text-fill-color: #16181d;
+}
+
+.page-shell--light .page-sub {
+  color: var(--m-text-3);
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #eaf0fa, #9db4ff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--m-text-3);
+  letter-spacing: 0.01em;
+}
+
+/* 玻璃面板 */
+.glass-panel {
+  background: var(--m-surface);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius-lg);
+  box-shadow: var(--m-shadow);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+.glass-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--m-border);
+}
+
+.glass-panel__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--m-text-1);
+  letter-spacing: -0.01em;
+}
+
+.glass-panel__body {
+  padding: 20px 22px;
+}

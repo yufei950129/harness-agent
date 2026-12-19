@@ -1,0 +1,12 @@
+2026-08-14 15:33:36,150 INFO [capacityManagement] start correct usage
+
+2026-08-14 15:33:36,432 INFO [capacityManagement] end correct usage, cost: 0.268442087s
+
+2026-08-14 15:34:24,473 WARN clearHistoryConfig get scheduled
+
+2026-08-14 15:34:24,474 WARN clearHistoryConfig is enable in current context, try to run cleaner
+
+2026-08-14 15:34:24,475 WARN clearConfigHistory, getBeforeStamp:2026-07-15 15:34:24.0, pageSize:1000
+
+2026-08-14 15:34:24,476 WARN history config cleaner successfully
+

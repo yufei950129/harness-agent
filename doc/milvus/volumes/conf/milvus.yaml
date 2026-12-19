@@ -1,0 +1,13 @@
+minio:
+  address: minio
+  port: 9000
+  accessKeyID: minioadmin
+  secretAccessKey: minioadmin
+  useSSL: false
+  bucketName: a-bucket
+  rootPath: files
+  useIAM: false
+
+etcd:
+  endpoints:
+    - etcd:2379
