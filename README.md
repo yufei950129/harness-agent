@@ -5,11 +5,10 @@
 项目采用前后端分离架构：后端使用 Spring Boot 3.5 + AgentScope Java，桌面前端使用 Vue 3 + TypeScript + Element Plus，移动端 H5 位于 `h5-app/`；生产环境通过 Docker Compose 编排 PostgreSQL、Redis、MinIO、Milvus、Collabora Online、Fun-ASR-Nano 与 Nginx。
 
 ## 功能特性
-## 测试环境地址
-桌面端：https://123.206.126.189/
-手机端h5:https://123.206.126.189/h5/login
-测试账号 ceshi123 ceshi321
-
+## 测试环境
+- 桌面端：https://123.206.126.189/
+- 手机端h5:https://123.206.126.189/h5/login
+- 测试账号 ceshi123 ceshi321
 ### 智能对话与 Agent 执行
 
 - **流式对话**：基于 SSE 输出思考过程、工具调用和最终回答，支持历史会话与轨迹查看。
@@ -300,6 +299,9 @@ H5 开发地址为 `http://localhost:5174/h5/`，生产环境由同一 Nginx 镜
 ![img_3.png](%E9%A1%B5%E9%9D%A2/img_3.png)
 ![img_4.png](%E9%A1%B5%E9%9D%A2/img_4.png)
 ![img_5.png](%E9%A1%B5%E9%9D%A2/img_5.png)
+![e83f2614c606d848bd3d7ae358021fe0.jpg](%E9%A1%B5%E9%9D%A2/e83f2614c606d848bd3d7ae358021fe0.jpg)
+[80e3b024c8eda9f5340220d9a5798461.mp4](%E9%A1%B5%E9%9D%A2/80e3b024c8eda9f5340220d9a5798461.mp4)
+
 ## 开源不易,如果觉得可以赏我几两碎银
 ![fa10032f6c677da22b9e6eee8f0b06b2.jpg](fa10032f6c677da22b9e6eee8f0b06b2.jpg)
 ![04e6bc90cc1220bec5c890bf009b1071.jpg](04e6bc90cc1220bec5c890bf009b1071.jpg)
