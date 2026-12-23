@@ -1,0 +1,36 @@
+:root {
+  --h5-primary: #0f766e;
+  --brand: #0f766e;
+  --brand-light: #49a89e;
+  --h5-primary-strong: #0a5c56;
+  --h5-primary-soft: #dff5f1;
+  --h5-primary-mist: rgba(15, 118, 110, 0.09);
+  --h5-accent: #eb7c43;
+  --h5-accent-soft: #fff0e6;
+  --h5-bg: #f4f8f7;
+  --h5-surface: #ffffff;
+  --h5-surface-soft: #f8fbfa;
+  --h5-surface-strong: #eef4f2;
+  --h5-text: #17282a;
+  --h5-text-2: #4b6264;
+  --h5-text-3: #829394;
+  --h5-border: #dce9e6;
+  --h5-border-strong: #c7dad5;
+  --h5-danger: #cf4545;
+  --h5-danger-soft: #fff0f0;
+  --h5-success: #16866d;
+  --h5-warning: #b87313;
+  --h5-warning-soft: #fff7e7;
+  --h5-shadow-sm: 0 2px 10px rgba(20, 58, 54, 0.07);
+  --h5-shadow-md: 0 12px 36px rgba(20, 58, 54, 0.14);
+  --h5-radius-sm: 10px;
+  --h5-radius-md: 16px;
+  --h5-radius-lg: 22px;
+  --h5-header-height: 58px;
+  --h5-viewport-height: 100dvh;
+  --h5-safe-top: env(safe-area-inset-top, 0px);
+  --h5-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --h5-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --h5-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}

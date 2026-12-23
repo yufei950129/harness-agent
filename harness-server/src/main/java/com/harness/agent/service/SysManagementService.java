@@ -1,5 +1,6 @@
 package com.harness.agent.service;
 
+import com.harness.agent.config.GaussianSceneTrainingProperties;
 import com.harness.agent.entity.UserEntity;
 import com.harness.agent.repository.UserRepository;
 import com.harness.agent.service.TokenService;
@@ -57,6 +58,8 @@ public class SysManagementService {
     private final PasswordEncoder passwordEncoder;
     /** 令牌服务，权限变化后刷新在线会话。 */
     private final TokenService tokenService;
+    /** 3DGS 功能开关；线上关闭时不创建菜单和授权。 */
+    private final GaussianSceneTrainingProperties gaussianSceneProperties;
 
     /** 注入菜单、角色、用户与部门管理依赖。 */
     public SysManagementService(
@@ -67,7 +70,8 @@ public class SysManagementService {
             SysRoleMenuRepository roleMenus,
             UserRepository users,
             PasswordEncoder passwordEncoder,
-            TokenService tokenService) {
+            TokenService tokenService,
+            GaussianSceneTrainingProperties gaussianSceneProperties) {
         this.menus = menus;
         this.roles = roles;
         this.depts = depts;
@@ -76,6 +80,7 @@ public class SysManagementService {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.tokenService = tokenService;
+        this.gaussianSceneProperties = gaussianSceneProperties;
     }
 
     /** 概览统计：菜单、角色、用户、部门数量。 */
@@ -261,6 +266,9 @@ public class SysManagementService {
         ensureModelConfigMenu();
         ensureAccessCodeMenu();
         ensureDurableMenus();
+        ensureDigitalHumanMenu();
+        ensureMyDigitalHumanFeatureMenu();
+        ensureGaussianSceneMenus();
         refreshSessionsQuietly();
     }
 
@@ -691,6 +699,138 @@ public class SysManagementService {
                 false);
         linkMenusToAdmin(List.of(durable));
         linkMenusToRole("common", List.of(durable));
+    }
+
+    /** 增加运维数字人管理菜单，配置、形象和试听权限分别授权。 */
+    private void ensureDigitalHumanMenu() {
+        SysMenuEntity operations =
+                menus.findAllByOrderByOrderNumAscIdAsc().stream()
+                        .filter(menu -> "/system".equals(menu.getPath()))
+                        .findFirst()
+                        .orElse(null);
+        if (operations == null) return;
+        SysMenuEntity digitalHumanMenu =
+                menus.findFirstByPerms("system:digital-human:list")
+                        .orElseGet(SysMenuEntity::new);
+        digitalHumanMenu.setParentId(operations.getId());
+        digitalHumanMenu.setMenuName("数字人管理");
+        digitalHumanMenu.setOrderNum(8);
+        digitalHumanMenu.setPath("/system/digital-humans");
+        digitalHumanMenu.setComponent("DigitalHumanView");
+        digitalHumanMenu.setMenuType("C");
+        digitalHumanMenu.setVisible("0");
+        digitalHumanMenu.setStatus("0");
+        digitalHumanMenu.setPerms("system:digital-human:list");
+        digitalHumanMenu.setIcon("video-camera");
+        digitalHumanMenu.touch();
+        digitalHumanMenu = menus.save(digitalHumanMenu);
+        ensureButtonGroup(
+                digitalHumanMenu,
+                List.of(
+                        button("新增数字人配置", "system:digital-human:add", 1),
+                        button("编辑数字人配置", "system:digital-human:edit", 2),
+                        button("删除数字人配置", "system:digital-human:remove", 3),
+                        button("设为默认数字人", "system:digital-human:default", 4),
+                        button("定制数字人形象", "system:digital-human:avatar:add", 5),
+                        button("编辑数字人形象", "system:digital-human:avatar:edit", 6),
+                        button("删除数字人形象", "system:digital-human:avatar:remove", 7),
+                        button("试听音色", "system:digital-human:voice:preview", 8),
+                        button("克隆音色", "system:digital-human:voice:clone", 9)),
+                false);
+        linkMenusToAdmin(List.of(digitalHumanMenu));
+    }
+
+    /** 增加“我的数字人”实时语音对话入口，普通角色与管理员默认可用。 */
+    private void ensureMyDigitalHumanFeatureMenu() {
+        SysMenuEntity root =
+                menus.findAllByOrderByOrderNumAscIdAsc().stream()
+                        .filter(menu -> "/business".equals(menu.getPath()))
+                        .findFirst()
+                        .orElse(null);
+        if (root == null) return;
+        SysMenuEntity menu =
+                menus.findFirstByPerms("digital-human:chat:use")
+                        .orElseGet(SysMenuEntity::new);
+        menu.setParentId(root.getId());
+        menu.setMenuName("我的数字人");
+        menu.setOrderNum(11);
+        menu.setPath("/my-digital-human");
+        menu.setComponent("MyDigitalHumanView");
+        menu.setMenuType("C");
+        menu.setVisible("0");
+        menu.setStatus("0");
+        menu.setPerms("digital-human:chat:use");
+        menu.setIcon("video-camera");
+        menu.touch();
+        menu = menus.save(menu);
+        linkMenusToAdmin(List.of(menu));
+        linkMenusToRole("common", List.of(menu));
+    }
+
+    /** 增加运维 3D 场景管理与业务侧 3D 实景空间入口，并与现有权限树合并。 */
+    private void ensureGaussianSceneMenus() {
+        if (!gaussianSceneProperties.isEnabled()) return;
+        SysMenuEntity operations =
+                menus.findAllByOrderByOrderNumAscIdAsc().stream()
+                        .filter(menu -> "/system".equals(menu.getPath()))
+                        .findFirst()
+                        .orElse(null);
+        if (operations != null) {
+            SysMenuEntity adminMenu =
+                    menus.findFirstByPerms("system:gaussian-scene:list")
+                            .orElseGet(SysMenuEntity::new);
+            adminMenu.setParentId(operations.getId());
+            adminMenu.setMenuName("3D场景管理");
+            adminMenu.setOrderNum(9);
+            adminMenu.setPath("/system/gaussian-scenes");
+            adminMenu.setComponent("GaussianSceneAdminView");
+            adminMenu.setMenuType("C");
+            adminMenu.setVisible("0");
+            adminMenu.setStatus("0");
+            adminMenu.setPerms("system:gaussian-scene:list");
+            adminMenu.setIcon("picture");
+            adminMenu.touch();
+            adminMenu = menus.save(adminMenu);
+            ensureButtonGroup(
+                    adminMenu,
+                    List.of(
+                            button("新增 3D 场景", "system:gaussian-scene:add", 1),
+                            button("编辑 3D 场景", "system:gaussian-scene:edit", 2),
+                            button("删除 3D 场景", "system:gaussian-scene:remove", 3),
+                            button("发布 3D 场景", "system:gaussian-scene:publish", 4),
+                            button("上传场景资源", "system:gaussian-scene:asset:upload", 5),
+                            button("视频生成 3D 场景", "system:gaussian-scene:video:generate", 6)),
+                    false);
+            linkMenusToAdmin(List.of(adminMenu));
+        }
+
+        SysMenuEntity businessRoot =
+                menus.findAllByOrderByOrderNumAscIdAsc().stream()
+                        .filter(menu -> "/business".equals(menu.getPath()))
+                        .findFirst()
+                        .orElse(null);
+        if (businessRoot == null) return;
+        SysMenuEntity userMenu =
+                menus.findFirstByPerms("gaussian-scene:list")
+                        .orElseGet(SysMenuEntity::new);
+        userMenu.setParentId(businessRoot.getId());
+        userMenu.setMenuName("3D实景空间");
+        userMenu.setOrderNum(12);
+        userMenu.setPath("/gaussian-scenes");
+        userMenu.setComponent("GaussianScenesView");
+        userMenu.setMenuType("C");
+        userMenu.setVisible("0");
+        userMenu.setStatus("0");
+        userMenu.setPerms("gaussian-scene:list");
+        userMenu.setIcon("picture");
+        userMenu.touch();
+        userMenu = menus.save(userMenu);
+        linkMenusToAdmin(List.of(userMenu));
+        linkMenusToRole("common", List.of(userMenu));
+        ensureButtonGroup(
+                userMenu,
+                List.of(button("查看 3D 场景", "gaussian-scene:view", 1)),
+                true);
     }
 
     /** 按父权限标识补齐按钮组。 */

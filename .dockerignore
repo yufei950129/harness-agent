@@ -13,10 +13,11 @@ frontend/.cdp/
 frontend/.diag/
 node_modules/
 frontend/node_modules/
+h5-app/node_modules/
+h5-app/dist/
 frontend/dist/
 backend-run*.log
 *.xlsx
 *.pptx
-*.html
 doc/
 docker/sandbox/

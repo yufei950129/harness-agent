@@ -48,6 +48,20 @@
         <span>新聊天</span>
       </div>
       <div
+        v-if="auth.hasPermi('digital-human:chat:use')"
+        class="nav-item"
+        :class="{ active: route.path === '/my-digital-human' }"
+        title="我的数字人"
+        @click="router.push('/my-digital-human')"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="13" rx="3" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="12" cy="9.7" r="2.3" stroke="currentColor" stroke-width="1.8" />
+          <path d="M8.2 14.7c.8-1.4 2-2 3.8-2s3 .6 3.8 2M9 20h6M12 17v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span>我的数字人</span>
+      </div>
+      <div
         v-if="auth.hasPermi('task:manage')"
         class="nav-item"
         :class="{ active: route.path === '/tasks' }"
@@ -130,6 +144,19 @@
           <path d="M14 3.5v5h5M8 13h7M8 16.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span>我的文档</span>
+      </div>
+      <div
+        v-if="auth.hasPermi('gaussian-scene:list')"
+        class="nav-item"
+        :class="{ active: route.path.startsWith('/gaussian-scenes') }"
+        title="3D实景空间"
+        @click="router.push('/gaussian-scenes')"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m12 2.8 8.2 4.7v9.1L12 21.3l-8.2-4.7V7.5L12 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="m4.2 7.7 7.8 4.5 7.8-4.5M12 12.2v8.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>3D实景空间</span>
       </div>
       <div
         v-if="opsItems.length"
@@ -424,6 +451,8 @@ const opsItems = computed(() =>
     { label: '系统用户', path: '/system/users', permission: 'system:user:list' },
     { label: '部门关系', path: '/system/depts', permission: 'system:dept:list' },
     { label: '模型配置', path: '/system/model', permission: 'system:model:manage' },
+    { label: '数字人管理', path: '/system/digital-humans', permission: 'system:digital-human:list' },
+    { label: '3D场景管理', path: '/system/gaussian-scenes', permission: 'system:gaussian-scene:list' },
     { label: '授权码管理', path: '/system/access-codes', permission: 'system:access-code:list' },
     { label: '执行排查', path: '/durable', permission: 'durable:view' },
   ].filter((item) => auth.hasPermi(item.permission)),

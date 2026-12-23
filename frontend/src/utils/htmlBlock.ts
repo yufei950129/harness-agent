@@ -259,6 +259,11 @@ const ICON_DOWNLOAD =
   '<path d="M8 2.5v7M5.4 7.2 8 9.8l2.6-2.6M3 12.5h10" ' +
   'stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
+const ICON_RELOAD =
+  '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">' +
+  '<path d="M12.8 6.1A5.2 5.2 0 1 0 13 9.8M12.8 2.8v3.4H9.4" ' +
+  'stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
 /** 全屏按钮图标：进入 / 退出两套，由 .is-fullscreen 状态用 CSS 切换显示。 */
 const ICON_ENTER_FULLSCREEN =
   '<svg class="fs-enter" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">' +
@@ -272,27 +277,24 @@ const ICON_EXIT_FULLSCREEN =
 
 /** 内容块右上角的悬浮操作条。 */
 export function buildSandboxToolbar(kind: 'html' | 'widget' | 'svg'): string {
-  const label = kind === 'widget' ? '可交互内容' : kind === 'svg' ? 'SVG 内容' : 'HTML 内容'
   const downloadLabel = kind === 'svg' ? '下载 SVG' : '下载 HTML'
   return (
     '<div class="block-bar">' +
-    `<span class="block-label">${label}</span>` +
     '<span class="block-tools">' +
     '<button class="block-btn block-action-btn" type="button" data-block-add aria-label="添加到对话" title="添加到对话">' +
     ICON_ADD_TO_CHAT +
-    '<span>添加到对话</span>' +
     '</button>' +
     `<button class="block-btn block-action-btn" type="button" data-block-download aria-label="下载" title="${downloadLabel}">` +
     ICON_DOWNLOAD +
-    '<span>下载</span>' +
     '</button>' +
     (kind === 'widget'
-      ? '<button class="block-btn" type="button" data-widget-reload>重新运行</button>'
+      ? '<button class="block-btn" type="button" data-widget-reload aria-label="重新运行" title="重新运行">' +
+        ICON_RELOAD +
+        '</button>'
       : '') +
     '<button class="block-btn block-fs-btn" type="button" data-block-fullscreen aria-label="放大" title="放大 / 还原">' +
     ICON_ENTER_FULLSCREEN +
     ICON_EXIT_FULLSCREEN +
-    '<span data-block-fs-label>放大</span>' +
     '</button>' +
     '</span>' +
     '</div>'

@@ -10,6 +10,7 @@ import router from './router'
 import '@/assets/styles/main.css'
 import '@/assets/styles/tokens.css'
 import '@/assets/styles/design.css'
+import '@/assets/styles/sandbox.css'
 
 const app = createApp(App)
 

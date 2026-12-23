@@ -12,6 +12,8 @@ docker compose up -d --build
 
 默认启动 1 个 PostgreSQL、1 个 MinIO、2 个后端副本和 1 个前端 Nginx。后端副本通过 PostgreSQL 租约表 `t_execution_leases` 协调定时任务和计划模式切换，避免同一任务被多副本重复执行。
 
+桌面端入口为 `http://服务器地址/`，手机端 H5 入口为 `http://服务器地址/h5/`；两端复用同一后端、账号权限、模型配置与 Durable 会话。
+
 MinIO API 默认发布在 `127.0.0.1:9000`，管理控制台在 `127.0.0.1:9001`。生产环境应修改 `MINIO_ACCESS_KEY`、`MINIO_SECRET_KEY`，并通过防火墙限制这两个端口。
 
 文件访问规则：

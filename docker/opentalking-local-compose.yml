@@ -1,0 +1,96 @@
+name: harness-opentalking-local
+
+services:
+  edge:
+    image: nginx:1.27-alpine
+    container_name: harness-opentalking-edge
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:80"
+    volumes:
+      - ./opentalking-edge-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  turn:
+    image: harness-opentalking-turn:local
+    container_name: harness-opentalking-turn
+    build:
+      context: .
+      dockerfile: opentalking-turn.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+      - "49160-49200:49160-49200/udp"
+    command:
+      - -n
+      - --log-file=stdout
+      - --lt-cred-mech
+      - --user=harness:harness-turn
+      - --realm=harness.local
+      - --listening-ip=0.0.0.0
+      - --relay-ip=0.0.0.0
+      - --external-ip=${OPENTALKING_TURN_EXTERNAL_IP:-192.168.31.220}
+      - --min-port=49160
+      - --max-port=49200
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+      - --fingerprint
+
+  echo-llm:
+    image: python:3.12-slim
+    container_name: harness-opentalking-echo-llm
+    restart: unless-stopped
+    entrypoint: ["/usr/local/bin/python", "/opt/opentalking-echo/echo_llm.py"]
+    volumes:
+      - ./opentalking_echo_llm.py:/opt/opentalking-echo/echo_llm.py:ro
+    expose:
+      - "18080"
+  opentalking:
+    image: harness-agent-opentalking-quicktalk:local
+    container_name: harness-opentalking-local
+    build:
+      context: ../../opentalking
+      dockerfile: Dockerfile.harness-quicktalk
+    restart: unless-stopped
+    gpus: all
+    shm_size: "2gb"
+    depends_on:
+      echo-llm:
+        condition: service_started
+      turn:
+        condition: service_started
+    ports:
+      - "8210:8000"
+    environment:
+      OPENTALKING_API_HOST: 0.0.0.0
+      OPENTALKING_API_PORT: 8000
+      OPENTALKING_LLM_PROVIDER: openai_compatible
+      OPENTALKING_LLM_BASE_URL: http://echo-llm:18080/v1
+      OPENTALKING_LLM_API_KEY: harness-local-echo
+      OPENTALKING_LLM_MODEL: harness-echo
+      OPENTALKING_AVATARS_DIR: /data/avatars
+      OPENTALKING_DEFAULT_MODEL: quicktalk
+      OPENTALKING_QUICKTALK_BACKEND: local
+      OPENTALKING_QUICKTALK_ASSET_ROOT: /models/quicktalk
+      OPENTALKING_QUICKTALK_WORKER_CACHE: "1"
+      # RTX 4060 8GB 可同时保留三个常用 QuickTalk 形象，避免切换形象反复冷启动。
+      OPENTALKING_QUICKTALK_WORKER_CACHE_MAX: "3"
+      OPENTALKING_PREWARM_MODEL: quicktalk
+      OPENTALKING_PREWARM_AVATARS: companion,woman,singer
+      OPENTALKING_TORCH_DEVICE: cuda:0
+      OPENTALKING_TTS_DEFAULT_PROVIDER: edge
+      OPENTALKING_TTS_EDGE_VOICE: zh-CN-XiaoxiaoNeural
+      OPENTALKING_STT_DEFAULT_PROVIDER: sensevoice
+      OPENTALKING_STT_PREWARM_ON_STARTUP: "0"
+      OPENTALKING_INFERENCE_MOCK: "0"
+      # 线上公网只放行 TCP 443；WebRTC 通过 Nginx 多路复用到线上 coturn 的 TURN TLS。
+      OPENTALKING_WEBRTC_TURN_URLS: turns:${OPENTALKING_TURN_HOST:-123.206.126.189}:443?transport=tcp
+      OPENTALKING_WEBRTC_TURN_USERNAME: harness
+      OPENTALKING_WEBRTC_TURN_CREDENTIAL: harness-turn
+      OPENTALKING_WEBRTC_ICE_TRANSPORT_POLICY: relay
+    volumes:
+      - ../../opentalking-data/models:/models
+      - ../../opentalking-data/avatars:/data/avatars
+      - ../../opentalking-data/data:/app/data

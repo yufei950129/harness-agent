@@ -1,0 +1,7 @@
+# 需先在与 PyTorch 匹配的 WSL Python 3.12 环境中安装 CUDA 版 PyTorch 2.5.1+cu121。
+gsplat==1.5.3
+pycolmap==4.2.1
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+scipy==1.14.1
+ninja==1.13.2

@@ -32,8 +32,11 @@ export interface SessionMeta {
   durableTurnId?: string | null
 }
 
-export function getSessionMeta(sessionId: string): Promise<SessionMeta> {
-  return request.get<SessionMeta>(`/sessions/detail/${sessionId}`)
+export function getSessionMeta(
+  sessionId: string,
+  options?: { silent?: boolean },
+): Promise<SessionMeta> {
+  return request.get<SessionMeta>(`/sessions/detail/${sessionId}`, { silent: options?.silent })
 }
 
 export function updatePermission(sessionId: string, permission: string): Promise<SessionMeta> {

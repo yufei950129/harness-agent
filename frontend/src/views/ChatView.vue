@@ -12,6 +12,21 @@
           </span>
           <div v-if="!reviewVisible" class="header-actions">
             <button
+              v-if="digitalHumanEnabled"
+              class="panel-toggle-btn digital-human-btn"
+              :class="{ active: digitalHumanOpen }"
+              type="button"
+              :title="digitalHumanOpen ? '收起数字人' : '打开数字人'"
+              aria-label="打开数字人"
+              @click="toggleDigitalHuman"
+            >
+              <svg class="panel-toggle-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4" width="15" height="10.5" rx="2.4" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="10" cy="8.6" r="2" stroke="currentColor" stroke-width="1.3" />
+                <path d="M6.7 12.7c.7-1.2 1.8-1.8 3.3-1.8s2.6.6 3.3 1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button
               class="panel-toggle-btn"
               type="button"
               title="打开右侧面板"
@@ -1101,6 +1116,15 @@
       @confirm="addMyDocumentsToChat"
     />
 
+    <DigitalHumanPanel
+      v-if="digitalHumanEnabled"
+      ref="digitalHumanRef"
+      :visible="digitalHumanOpen"
+      :label="assistantCompanionName + '数字人'"
+      @close="closeDigitalHuman"
+      @speaking="onDigitalHumanSpeaking"
+    />
+
   </div>
 </template>
 
@@ -1159,6 +1183,7 @@ import {
 import { renderMarkdown } from '@/utils/markdown'
 import { FULLSCREEN_MESSAGE_KEY, HEIGHT_MESSAGE_KEY } from '@/utils/htmlBlock'
 import DrawingDialog from '@/components/DrawingDialog.vue'
+import DigitalHumanPanel from '@/components/DigitalHumanPanel.vue'
 import MyDocumentPickerDialog from '@/components/MyDocumentPickerDialog.vue'
 import MiniCompanionAvatar from '@/components/MiniCompanionAvatar.vue'
 import TurnTimeline from '@/components/TurnTimeline.vue'
@@ -1169,6 +1194,7 @@ import {
 } from '@/utils/processTimeline'
 import { getSandboxInfo, type SandboxInfo } from '@/api/sandbox'
 import { getModelConfig, type ModelConfig } from '@/api/model'
+import { isDigitalHumanEnabled } from '@/api/digitalHuman'
 import {
   getCollaboraConfig,
   openCollaboraSession,
@@ -1330,6 +1356,14 @@ let speechPlaybackSession = 0
 const { activeCompanion, companionSpeaking, setCompanionSpeaking } = useMiniCompanion()
 const assistantCompanionVariant = computed(() => activeCompanion.value?.variant ?? 'fatfish')
 const assistantCompanionName = computed(() => activeCompanion.value?.name ?? '肥鱼')
+const digitalHumanEnabled = isDigitalHumanEnabled()
+const digitalHumanOpen = ref(false)
+const digitalHumanRef = ref<{
+  speak: (text: string, interrupt?: boolean) => Promise<void>
+  stop: () => Promise<void>
+  connect: () => Promise<void>
+  disconnect: () => void
+} | null>(null)
 const toolStatus = ref('')
 const citationDialogVisible = ref(false)
 const citationDocumentLoading = ref(false)
@@ -1831,23 +1865,13 @@ function setMessageFeedback(message: ChatMessage, feedback: 'up' | 'down') {
   ElMessage.success(feedback === 'up' ? '感谢反馈' : '已记录反馈，我们会继续改进')
 }
 
-function toggleSpeakMessage(message: ChatMessage, index: number) {
+function toggleSpeakMessageWithBrowser(index: number, text: string) {
   if (!('speechSynthesis' in window)) {
     ElMessage.warning('当前浏览器不支持语音朗读')
     return
   }
-  const wasSpeakingThisMessage = speakingMessageIndex.value === index
-  speechPlaybackSession += 1
   const playbackSession = speechPlaybackSession
   window.speechSynthesis.cancel()
-  speakingMessageIndex.value = null
-  setCompanionSpeaking(false)
-  if (wasSpeakingThisMessage) return
-  const text = speechText(message.content)
-  if (!text) {
-    ElMessage.warning('这条回答没有可朗读的内容')
-    return
-  }
   const utterance = new SpeechSynthesisUtterance(text)
   utterance.lang = 'zh-CN'
   utterance.rate = 1
@@ -1868,6 +1892,68 @@ function toggleSpeakMessage(message: ChatMessage, index: number) {
   speakingMessageIndex.value = index
   setCompanionSpeaking(true)
   window.speechSynthesis.speak(utterance)
+}
+
+async function toggleSpeakMessage(message: ChatMessage, index: number) {
+  const wasSpeakingThisMessage = speakingMessageIndex.value === index
+  speechPlaybackSession += 1
+  window.speechSynthesis?.cancel()
+  if (wasSpeakingThisMessage) {
+    speakingMessageIndex.value = null
+    setCompanionSpeaking(false)
+    if (digitalHumanEnabled) await digitalHumanRef.value?.stop()
+    return
+  }
+
+  const text = speechText(message.content)
+  if (!text) {
+    ElMessage.warning('这条回答没有可朗读的内容')
+    return
+  }
+
+  if (digitalHumanEnabled) {
+    digitalHumanOpen.value = true
+    await nextTick()
+    speakingMessageIndex.value = index
+    setCompanionSpeaking(true)
+    try {
+      await digitalHumanRef.value?.speak(text)
+      return
+    } catch {
+      speakingMessageIndex.value = null
+      setCompanionSpeaking(false)
+      ElMessage.warning('本地数字人暂不可用，已切换浏览器朗读')
+    }
+  }
+
+  speakingMessageIndex.value = null
+  setCompanionSpeaking(false)
+  toggleSpeakMessageWithBrowser(index, text)
+}
+
+function toggleDigitalHuman() {
+  if (!digitalHumanEnabled) return
+  if (digitalHumanOpen.value) {
+    void digitalHumanRef.value?.stop()
+    digitalHumanOpen.value = false
+    speakingMessageIndex.value = null
+    setCompanionSpeaking(false)
+  } else {
+    digitalHumanOpen.value = true
+  }
+}
+
+function closeDigitalHuman() {
+  void digitalHumanRef.value?.stop()
+  digitalHumanOpen.value = false
+  speakingMessageIndex.value = null
+  setCompanionSpeaking(false)
+}
+
+function onDigitalHumanSpeaking(speaking: boolean) {
+  if (speaking) return
+  speakingMessageIndex.value = null
+  setCompanionSpeaking(false)
 }
 
 function speechText(markdown: string) {
@@ -5616,6 +5702,11 @@ async function scrollToBottom(force = false) {
   display: flex;
   gap: 8px;
 }
+.digital-human-btn.active {
+  color: #fff;
+  border-color: #147f8b;
+  background: #147f8b;
+}
 .chat-card :deep(.el-card__body) {
   flex: 1;
   display: flex;
@@ -6263,13 +6354,13 @@ async function scrollToBottom(force = false) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px;
-  height: 36px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--bg-card) 97%, transparent);
-  box-shadow: 0 7px 22px rgba(31, 35, 41, 0.14), 0 1px 3px rgba(31, 35, 41, 0.08);
+  gap: 2px;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid rgba(31, 61, 68, 0.12);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 14px rgba(31, 35, 41, 0.1);
   backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
@@ -6294,27 +6385,27 @@ async function scrollToBottom(force = false) {
 .markdown-body :deep(.block-tools) {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .markdown-body :deep(.block-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-width: 28px;
+  width: 26px;
+  min-width: 26px;
   height: 26px;
-  padding: 0 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--bg-card);
-  color: var(--text-2);
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #667a82;
   font-size: 12px;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .markdown-body :deep(.block-action-btn) {
-  gap: 5px;
-  padding: 0 9px;
+  padding: 0;
   white-space: nowrap;
 }
 .markdown-body :deep(.block-action-btn svg) {
@@ -6322,24 +6413,24 @@ async function scrollToBottom(force = false) {
   flex: 0 0 auto;
 }
 .markdown-body :deep(.block-btn:hover) {
-  border-color: var(--line);
-  background: var(--bg-hover);
-  color: var(--text-1);
+  border-color: transparent;
+  background: #edf5f6;
+  color: #13717c;
 }
 /* 全屏按钮：图标要够大够深，否则在工具栏里几乎看不见 */
 .markdown-body :deep(.block-fs-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: auto;
-  min-width: 62px;
-  height: 28px;
-  padding: 0 9px;
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0;
   border-color: transparent;
-  border-radius: 8px;
-  background: var(--bg-card-muted);
-  color: var(--text-2);
-  gap: 5px;
+  border-radius: 7px;
+  background: transparent;
+  color: #667a82;
+  gap: 0;
   white-space: nowrap;
 }
 .markdown-body :deep(.block-fs-btn svg) {
@@ -6350,7 +6441,7 @@ async function scrollToBottom(force = false) {
 }
 .markdown-body :deep(.block-fs-btn:hover) {
   color: var(--brand);
-  border-color: var(--brand);
+  border-color: transparent;
   background: var(--brand-tint);
 }
 .markdown-body :deep(.block-fs-btn:focus-visible) {
@@ -6364,8 +6455,9 @@ async function scrollToBottom(force = false) {
   }
   .markdown-body :deep(.block-action-btn),
   .markdown-body :deep(.block-fs-btn) {
-    min-width: 30px;
-    padding: 0 7px;
+    width: 28px;
+    min-width: 28px;
+    padding: 0;
   }
 }
 /* 全屏态：JS 会再补一层行内样式兜底，这里的规则主要用于避免首帧闪烁 */

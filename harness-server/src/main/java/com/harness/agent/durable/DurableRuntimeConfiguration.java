@@ -45,6 +45,7 @@ public class DurableRuntimeConfiguration {
             DurableDefinitionService definitions,
             DurableDefinitionRepository definitionRecords,
             DurableSubagentHarnessRegistry harnessRegistry,
+            DurableJournalGuard journalGuard,
             HarnessProperties properties) {
         HarnessProperties.Durable value = properties.getDurable();
         DurableRuntime.Builder builder =
@@ -104,6 +105,10 @@ public class DurableRuntimeConfiguration {
                                 harnessRegistry.register(version);
                             }
                         });
+        int quarantined = journalGuard.cleanupBeforeStartup();
+        if (quarantined > 0) {
+            log.warn("Quarantined {} oversized durable thread(s) before runtime startup", quarantined);
+        }
         DurableRuntime runtime = builder.build();
         runtime.start();
         log.info(

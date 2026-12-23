@@ -34,6 +34,11 @@ export default defineConfig({
       '/loleaflet': { target: 'http://127.0.0.1:9980', changeOrigin: false },
       '/lool': { target: 'http://127.0.0.1:9980', ws: true, changeOrigin: false },
       '/hosting': { target: 'http://127.0.0.1:9980', changeOrigin: false },
+      '/opentalking': {
+        target: 'http://127.0.0.1:8210',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/opentalking/, ''),
+      },
     },
   },
   preview: {
@@ -59,6 +64,11 @@ export default defineConfig({
       '/loleaflet': { target: 'http://127.0.0.1:9980', changeOrigin: false },
       '/lool': { target: 'http://127.0.0.1:9980', ws: true, changeOrigin: false },
       '/hosting': { target: 'http://127.0.0.1:9980', changeOrigin: false },
+      '/opentalking': {
+        target: 'http://127.0.0.1:8210',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/opentalking/, ''),
+      },
     },
   },
 })

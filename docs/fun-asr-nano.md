@@ -72,24 +72,25 @@ harness:
 
 ## GPU 部署
 
-默认镜像安装 CPU 版 PyTorch。有 NVIDIA 容器运行时后，可在 `.env` 改成与驱动匹配的 CUDA wheel，例如：
-
-```dotenv
-TORCH_INDEX_URL=https://download.pytorch.org/whl/cu128
-TORCH_VERSION=2.11.0
-TORCH_VARIANT=+cu128
-ASR_DEVICE=cuda
-ASR_DTYPE=bfloat16
-```
-
-然后重新构建并启动：
+默认 Docker 镜像安装 CPU 版 PyTorch，不会要求服务器具备显卡。Windows 本机有 NVIDIA 显卡时，推荐让语音服务运行在 WSL 的 CUDA 环境中，避免在 Docker 里重复下载数 GB 的 CUDA 依赖，也不影响默认 CPU 部署文件。
 
 ```powershell
-docker compose build --no-cache fun-asr-nano
-docker compose up -d fun-asr-nano
+& .\services\fun-asr-nano\start-wsl-gpu.ps1
 ```
 
-GPU wheel 版本需与服务器 NVIDIA 驱动、CUDA 版本匹配；如 `torch.cuda.is_available()` 为 false，模型服务会直接启动失败，不会静默回退 CPU。
+脚本会停止占用 8001 端口的本地 CPU 容器，复用 WSL 中 CUDA 版 PyTorch，并以 bfloat16 启动服务。启动后检查 `/health`，应显示 `device: cuda`：
+
+```powershell
+curl.exe http://127.0.0.1:8001/health
+```
+
+停止本地 GPU 服务可运行：
+
+```powershell
+& .\services\fun-asr-nano\stop-wsl-gpu.ps1
+```
+
+本地 GPU 服务运行期间，不要再执行 `docker compose up fun-asr-nano`，否则两个服务会争用 8001 端口。没有 NVIDIA GPU 的服务器继续使用默认 CPU 启动方式即可。
 
 ## 环境变量
 

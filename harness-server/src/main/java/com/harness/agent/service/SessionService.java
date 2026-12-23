@@ -3,9 +3,13 @@ package com.harness.agent.service;
 import com.harness.agent.config.HarnessProperties;
 import com.harness.agent.spi.WorkspacePermission;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import com.harness.agent.entity.ChatSessionEntity;
 import com.harness.agent.repository.ChatSessionRepository;
 
@@ -17,6 +21,8 @@ public class SessionService {
     private final ChatSessionRepository sessions;
     /** Harness 全局配置。 */
     private final HarnessProperties properties;
+    /** 按会话 ID 分片加锁，避免同一新会话被并发补建时触发唯一键冲突。 */
+    private final Object[] sessionLocks = createLocks();
 
     /** 注入会话仓库与全局配置。 */
     public SessionService(ChatSessionRepository sessions, HarnessProperties properties) {
@@ -44,9 +50,29 @@ public class SessionService {
         if (username == null || username.isBlank() || sessionId == null || sessionId.isBlank()) {
             return null;
         }
-        return sessions.findBySessionIdAndUsername(sessionId, username)
-                .map(this::repairIfNeeded)
-                .orElseGet(() -> createDefault(username, sessionId));
+        ChatSessionEntity owned = sessions.findBySessionIdAndUsername(sessionId, username).orElse(null);
+        if (owned != null) return repairIfNeeded(owned);
+        synchronized (lockFor(sessionId)) {
+            owned = sessions.findBySessionIdAndUsername(sessionId, username).orElse(null);
+            if (owned != null) return repairIfNeeded(owned);
+            Optional<ChatSessionEntity> global = sessions.findBySessionId(sessionId);
+            if (global.isPresent()) {
+                ChatSessionEntity existing = global.get();
+                if (!Objects.equals(username, existing.getUsername())) {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "会话标识已属于其他用户");
+                }
+                return repairIfNeeded(existing);
+            }
+            try {
+                return createDefault(username, sessionId);
+            } catch (DataIntegrityViolationException error) {
+                ChatSessionEntity existing = sessions.findBySessionId(sessionId).orElseThrow(() -> error);
+                if (!Objects.equals(username, existing.getUsername())) {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "会话标识已属于其他用户", error);
+                }
+                return repairIfNeeded(existing);
+            }
+        }
     }
 
     /** 只查询已存在且属于当前用户的会话，不自动补建。 */
@@ -82,6 +108,16 @@ public class SessionService {
         session.setPlanMode(false);
         session.setCreatedAt(Instant.now());
         return sessions.save(session);
+    }
+
+    private static Object[] createLocks() {
+        Object[] locks = new Object[64];
+        for (int i = 0; i < locks.length; i++) locks[i] = new Object();
+        return locks;
+    }
+
+    private Object lockFor(String sessionId) {
+        return sessionLocks[(sessionId.hashCode() & Integer.MAX_VALUE) % sessionLocks.length];
     }
 
     /** 删除用户会话。 */

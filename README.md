@@ -2,7 +2,7 @@
 
 基于 **AgentScope Java** 构建的一站式 AI 智能体平台，将多模型对话、工具执行、Docker 沙箱、MCP、Skills、知识库 RAG、Office 在线编辑、私有语音识别、文档管理和企业级权限体系整合在一个项目中。
 
-项目采用前后端分离架构：后端使用 Spring Boot 3.5 + AgentScope Java，前端使用 Vue 3 + TypeScript + Element Plus；生产环境通过 Docker Compose 编排 PostgreSQL、Redis、MinIO、Milvus、Collabora Online、Fun-ASR-Nano 与 Nginx。
+项目采用前后端分离架构：后端使用 Spring Boot 3.5 + AgentScope Java，桌面前端使用 Vue 3 + TypeScript + Element Plus，移动端 H5 位于 `h5-app/`；生产环境通过 Docker Compose 编排 PostgreSQL、Redis、MinIO、Milvus、Collabora Online、Fun-ASR-Nano 与 Nginx。
 
 ## 功能特性
 
@@ -59,6 +59,14 @@
 - 支持实时分段转写、结果写回输入框，以及说出“发送”后自动提交。
 - Fun-ASR-Nano 支持 CPU 或 GPU 运行，首次启动会下载并缓存约 1.66GB 权重。
 
+### 3D 高斯泼溅实景空间
+
+- 集成 World Labs **Spark** 浏览器端 3D 高斯泼溅渲染器，支持 PLY、SPZ、SPLAT、KSPLAT 场景。
+- 运维管理支持上传、编辑、替换资源、草稿预览、发布/撤回和删除；3DGS 文件保存到 MinIO。
+- 业务中心提供“3D实景空间”列表与查看页，支持旋转、缩放、平移、自动居中和全屏。
+- 场景可绑定智能体和数字人配置，列表、查看、上传、编辑、发布、删除权限分别控制。
+- 支持上传单段环绕视频，本机自动执行 FFmpeg 抽帧、COLMAP、gsplat 训练并生成 SPLAT 草稿场景；训练期间自动暂停并恢复实时数字人和语音识别。
+
 ### 定时任务与运维管理
 
 - 支持定时任务新增、启停、删除和执行记录查询。
@@ -72,6 +80,7 @@
 - 支持暗色与白色主题、分格布局、紧凑间距和代码/Markdown/SVG/HTML 渲染。
 - 执行过程按思考、工具调用、命令输出分组展示；任务完成后自动折叠，仍可手动展开查看。
 - 支持运行状态动效、迷你智能体交互、语音输入、全局搜索和移动端适配。
+- 提供独立手机端 H5（`/h5/`），支持登录、会话列表、新建聊天、流式对话、思考与工具折叠、引用、附件、知识库、语音和产物查看。
 
 ## 系统架构
 
@@ -127,6 +136,7 @@ HarnessAgent/
 ├── harness-plugins/             # OpenAI/Anthropic/Ollama 模型提供方与插件
 ├── harness-server/              # Spring Boot 主服务、REST/SSE、持久化与业务模块
 ├── frontend/                    # Vue 3 + TypeScript 前端
+├── h5-app/                      # 手机端自适应 H5 对话应用
 ├── services/fun-asr-nano/       # Fun-ASR-Nano 私有语音识别服务
 ├── docker/sandbox/              # Agent Docker 沙箱基础镜像
 ├── docs/                        # Collabora、OCR、语音与已知问题文档
@@ -196,6 +206,7 @@ docker compose up -d --build
 ```
 
 4. 打开 `http://localhost`，使用已初始化的管理员账号登录。
+   手机端访问 `http://localhost/h5/`。
 
 5. 进入「运维管理 → 模型配置」，选择 OpenAI、Anthropic 或 Ollama 接口兼容方，填写模型地址、模型名称和 API Key。
 
@@ -223,6 +234,16 @@ npm run dev
 ```
 
 前端默认通过 Vite 代理访问后端 API；生产构建命令为 `npm run build`。
+
+移动端 H5：
+
+```powershell
+cd h5-app
+npm ci
+npm run dev
+```
+
+H5 开发地址为 `http://localhost:5174/h5/`，生产环境由同一 Nginx 镜像发布在 `/h5/`。
 
 ## 关键配置
 
@@ -259,6 +280,7 @@ npm run dev
 - [分布式部署与数据迁移](README-DEPLOY.md)
 - [Collabora Online 在线 Office](docs/collabora-online.md)
 - [Fun-ASR-Nano 私有语音识别](docs/fun-asr-nano.md)
+- [3D 高斯泼溅实景空间](docs/3d-gaussian-splatting.md)
 - [RapidOCR Java/JNI 扫描件识别](docs/rapidocr-java.md)
 - [AgentScope 并行工具调用问题跟踪](docs/known-issues/agentscope-parallel-tool-results.md)
 

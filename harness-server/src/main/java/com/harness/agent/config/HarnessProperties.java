@@ -60,6 +60,14 @@ public class HarnessProperties {
         private long recoveryInitialDelayMillis = 1_000;
         /** 失败恢复最大退避（毫秒）。 */
         private long recoveryMaxDelayMillis = 30_000;
+        /** 是否启用 Durable 线程日志膨胀保护。 */
+        private boolean journalGuardEnabled = true;
+        /** 膨胀保护检查周期（毫秒）。 */
+        private long journalGuardIntervalMillis = 60_000;
+        /** 单线程持久化日志允许占用的最大字节数。 */
+        private long journalMaxBytes = 256L * 1024L * 1024L;
+        /** 单线程允许保留的最大快照分片数。 */
+        private int journalMaxParts = 10_000;
 
         public boolean isEnabled() {
             return enabled;
@@ -147,6 +155,38 @@ public class HarnessProperties {
 
         public void setRecoveryMaxDelayMillis(long recoveryMaxDelayMillis) {
             this.recoveryMaxDelayMillis = recoveryMaxDelayMillis;
+        }
+
+        public boolean isJournalGuardEnabled() {
+            return journalGuardEnabled;
+        }
+
+        public void setJournalGuardEnabled(boolean journalGuardEnabled) {
+            this.journalGuardEnabled = journalGuardEnabled;
+        }
+
+        public long getJournalGuardIntervalMillis() {
+            return journalGuardIntervalMillis;
+        }
+
+        public void setJournalGuardIntervalMillis(long journalGuardIntervalMillis) {
+            this.journalGuardIntervalMillis = journalGuardIntervalMillis;
+        }
+
+        public long getJournalMaxBytes() {
+            return journalMaxBytes;
+        }
+
+        public void setJournalMaxBytes(long journalMaxBytes) {
+            this.journalMaxBytes = journalMaxBytes;
+        }
+
+        public int getJournalMaxParts() {
+            return journalMaxParts;
+        }
+
+        public void setJournalMaxParts(int journalMaxParts) {
+            this.journalMaxParts = journalMaxParts;
         }
     }
 

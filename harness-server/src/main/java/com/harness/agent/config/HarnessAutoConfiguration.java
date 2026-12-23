@@ -60,7 +60,9 @@ import com.harness.agent.service.GlobalModelService;
     StorageProperties.class,
     RagProperties.class,
     CollaboraProperties.class,
-    VoiceProperties.class
+    VoiceProperties.class,
+    DigitalHumanProperties.class,
+    GaussianSceneTrainingProperties.class
 })
 public class HarnessAutoConfiguration {
 

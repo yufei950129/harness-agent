@@ -276,6 +276,44 @@ public class ArtifactStorageService {
         }
     }
 
+    /** 上传 3D 高斯泼溅场景资源；数据库只保存对象键和展示元数据。 */
+    public StoredObject storeGaussianScene(
+            String sceneId,
+            String version,
+            String originalName,
+            Path file,
+            String suppliedMimeType) {
+        ensureBucket();
+        String fileName = safeSegment(originalName);
+        String objectKey =
+                "gaussian-scenes/"
+                        + safeSegment(sceneId)
+                        + "/"
+                        + safeSegment(version)
+                        + "/"
+                        + fileName;
+        try {
+            long size = Files.size(file);
+            String contentType = suppliedMimeType;
+            if (contentType == null || contentType.isBlank()) {
+                contentType = "application/octet-stream";
+            }
+            try (InputStream input = Files.newInputStream(file)) {
+                client.putObject(
+                        PutObjectArgs.builder()
+                                .bucket(bucket())
+                                .object(objectKey)
+                                .stream(input, size, -1)
+                                .contentType(contentType)
+                                .build());
+            }
+            return new StoredObject(sceneId, objectKey, size, sha256(file), contentType);
+        } catch (Exception error) {
+            throw new IllegalStateException(
+                    "上传 3D 场景资源到 MinIO 失败：" + error.getMessage(), error);
+        }
+    }
+
     /** 打开对象流；调用方负责关闭。 */
     public GetObjectResponse open(String objectKey) {
         ensureBucket();

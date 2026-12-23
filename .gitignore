@@ -73,3 +73,7 @@ __pycache__/
 !/mvnw
 !/mvnw.cmd
 !/.mvn/wrapper/maven-wrapper.properties
+
+# H5 build and dependencies
+/h5-app/node_modules/
+/h5-app/dist/

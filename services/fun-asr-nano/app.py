@@ -10,6 +10,7 @@ import time
 from contextlib import asynccontextmanager
 from typing import Optional
 
+import numpy as np
 import torch
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -123,6 +124,29 @@ def move_model_inputs(prepared, device: str, dtype: torch.dtype) -> dict[str, to
     return moved
 
 
+def warmup_model() -> None:
+    """提前初始化 CUDA 内核，避免模型就绪后的第一句识别额外等待数秒。"""
+    if processor is None or model is None or not model_device.startswith("cuda"):
+        return
+    started_at = time.perf_counter()
+    audio = np.zeros(16000, dtype=np.float32)
+    prepared = processor.apply_transcription_request(
+        audio=audio,
+        language="zh",
+        processor_kwargs={
+            "return_tensors": "pt",
+            "audio_kwargs": {"sampling_rate": 16000},
+            "text_kwargs": {"padding": True},
+        },
+    )
+    inputs = move_model_inputs(prepared, model_device, model_dtype)
+    with inference_lock, torch.inference_mode():
+        model.generate(**inputs, max_new_tokens=8, do_sample=False)
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+    logger.info("CUDA warmup finished in %.3fs", time.perf_counter() - started_at)
+
+
 def transcribe_audio_bytes(data: bytes, language: str) -> dict[str, object]:
     if processor is None or model is None:
         raise HTTPException(status_code=503, detail="语音识别模型尚未加载完成")
@@ -173,6 +197,7 @@ def transcribe_audio_bytes(data: bytes, language: str) -> dict[str, object]:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     await run_in_threadpool(load_model)
+    await run_in_threadpool(warmup_model)
     yield
 
 

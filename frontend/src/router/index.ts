@@ -25,6 +25,24 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '对话' },
   },
   {
+    path: '/my-digital-human',
+    name: 'my-digital-human',
+    component: () => import('@/views/MyDigitalHumanView.vue'),
+    meta: { title: '我的数字人' },
+  },
+  {
+    path: '/gaussian-scenes',
+    name: 'gaussian-scenes',
+    component: () => import('@/views/GaussianScenesView.vue'),
+    meta: { title: '3D实景空间' },
+  },
+  {
+    path: '/gaussian-scenes/:id',
+    name: 'gaussian-scene-viewer',
+    component: () => import('@/views/GaussianSceneViewer.vue'),
+    meta: { title: '3D实景空间' },
+  },
+  {
     path: '/trajectory',
     name: 'trajectory',
     component: () => import('@/views/TrajectoryView.vue'),
@@ -119,6 +137,24 @@ const routes: RouteRecordRaw[] = [
     name: 'system-access-codes',
     component: () => import('@/views/AccessCodesView.vue'),
     meta: { title: '授权码管理' },
+  },
+  {
+    path: '/system/digital-humans',
+    name: 'system-digital-humans',
+    component: () => import('@/views/DigitalHumanView.vue'),
+    meta: { title: '数字人管理' },
+  },
+  {
+    path: '/system/gaussian-scenes',
+    name: 'system-gaussian-scenes',
+    component: () => import('@/views/GaussianSceneAdminView.vue'),
+    meta: { title: '3D场景管理' },
+  },
+  {
+    path: '/system/gaussian-scenes/:id/preview',
+    name: 'system-gaussian-scene-preview',
+    component: () => import('@/views/GaussianSceneViewer.vue'),
+    meta: { title: '3D场景预览', gaussianAdmin: true },
   },
   {
     path: '/durable',

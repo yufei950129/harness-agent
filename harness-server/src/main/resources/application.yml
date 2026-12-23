@@ -3,8 +3,8 @@ spring:
     name: HarnessAgent
   servlet:
     multipart:
-      max-file-size: 50MB
-      max-request-size: 50MB
+      max-file-size: ${HARNESS_MAX_UPLOAD_SIZE:500MB}
+      max-request-size: ${HARNESS_MAX_UPLOAD_SIZE:500MB}
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/harness}
     driver-class-name: org.postgresql.Driver
@@ -78,6 +78,38 @@ harness:
     connect-timeout-seconds: ${HARNESS_VOICE_CONNECT_TIMEOUT_SECONDS:5}
     request-timeout-seconds: ${HARNESS_VOICE_REQUEST_TIMEOUT_SECONDS:180}
     max-audio-bytes: ${HARNESS_VOICE_MAX_AUDIO_BYTES:12582912}
+  # OpenTalking 本地数字人服务（默认只在本机使用，线上不自动部署）。
+  digital-human:
+    enabled: ${HARNESS_DIGITAL_HUMAN_ENABLED:true}
+    base-url: ${HARNESS_DIGITAL_HUMAN_BASE_URL:http://localhost:8210}
+    connect-timeout-seconds: ${HARNESS_DIGITAL_HUMAN_CONNECT_TIMEOUT_SECONDS:5}
+    request-timeout-seconds: ${HARNESS_DIGITAL_HUMAN_REQUEST_TIMEOUT_SECONDS:30}
+    upload-timeout-seconds: ${HARNESS_DIGITAL_HUMAN_UPLOAD_TIMEOUT_SECONDS:180}
+    preview-timeout-seconds: ${HARNESS_DIGITAL_HUMAN_PREVIEW_TIMEOUT_SECONDS:45}
+  # 单视频自动生成 3DGS 的本机 WSL/CUDA 训练任务；同一时间只执行一个任务。
+  gaussian-scene:
+    training:
+      enabled: ${HARNESS_3DGS_TRAINING_ENABLED:true}
+      distro: ${HARNESS_3DGS_TRAINING_DISTRO:HarnessAgent}
+      python: ${HARNESS_3DGS_TRAINING_PYTHON:/opt/gsplat-venv/bin/python}
+      prepare-script: ${HARNESS_3DGS_PREPARE_SCRIPT:/mnt/d/gitee/HarnessAgent/services/3dgs-pipeline/process_video.py}
+      train-script: ${HARNESS_3DGS_TRAIN_SCRIPT:/mnt/d/gitee/HarnessAgent/services/3dgs-pipeline/train_gsplat.py}
+      workspace-dir: ${HARNESS_3DGS_WORKSPACE_DIR:.work/3dgs-jobs}
+      max-frames: ${HARNESS_3DGS_MAX_FRAMES:80}
+      max-width: ${HARNESS_3DGS_MAX_WIDTH:960}
+      max-steps: ${HARNESS_3DGS_MAX_STEPS:1200}
+      max-points: ${HARNESS_3DGS_MAX_POINTS:30000}
+      max-splats: ${HARNESS_3DGS_MAX_SPLATS:80000}
+      camera-params: ${HARNESS_3DGS_CAMERA_PARAMS:}
+      min-registered-ratio: ${HARNESS_3DGS_MIN_REGISTERED_RATIO:0.25}
+      exclusive-gpu: ${HARNESS_3DGS_EXCLUSIVE_GPU:true}
+      remote-url: ${HARNESS_3DGS_TRAINING_REMOTE_URL:}
+      remote-token: ${HARNESS_3DGS_TRAINING_REMOTE_TOKEN:}
+      bridge-token: ${HARNESS_GAUSSIAN_BRIDGE_TOKEN:}
+      open-talking-stop-script: ${HARNESS_3DGS_OPENTALKING_STOP_SCRIPT:D:\gitee\HarnessAgent\services\opentalking\stop-local.ps1}
+      open-talking-start-script: ${HARNESS_3DGS_OPENTALKING_START_SCRIPT:D:\gitee\HarnessAgent\services\opentalking\start-local.ps1}
+      fun-asr-stop-script: ${HARNESS_3DGS_FUN_ASR_STOP_SCRIPT:D:\gitee\HarnessAgent\services\fun-asr-nano\stop-wsl-gpu.ps1}
+      fun-asr-start-script: ${HARNESS_3DGS_FUN_ASR_START_SCRIPT:D:\gitee\HarnessAgent\services\fun-asr-nano\start-wsl-gpu.ps1}
   auth:
     secret: ${JWT_SECRET:change-me-to-a-random-secret}
     expiry-seconds: 86400
@@ -99,6 +131,10 @@ harness:
     recovery-max-retries: ${HARNESS_DURABLE_RECOVERY_MAX_RETRIES:3}    # 失败恢复最大重试次数
     recovery-initial-delay-millis: ${HARNESS_DURABLE_RECOVERY_INITIAL_DELAY_MILLIS:1000}
     recovery-max-delay-millis: ${HARNESS_DURABLE_RECOVERY_MAX_DELAY_MILLIS:30000}
+    journal-guard-enabled: ${HARNESS_DURABLE_JOURNAL_GUARD_ENABLED:true}
+    journal-guard-interval-millis: ${HARNESS_DURABLE_JOURNAL_GUARD_INTERVAL_MILLIS:60000}
+    journal-max-bytes: ${HARNESS_DURABLE_JOURNAL_MAX_BYTES:268435456}
+    journal-max-parts: ${HARNESS_DURABLE_JOURNAL_MAX_PARTS:10000}
 
 # RAG 知识库配置
 rag:
