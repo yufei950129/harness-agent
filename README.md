@@ -1,4 +1,4 @@
-# 肥鱼智能体 v1.0（HarnessAgent）
+# 肥鱼智能体 v2.0（HarnessAgent）
 
 基于 **AgentScope Java** 构建的一站式 AI 智能体平台，将多模型对话、工具执行、Docker 沙箱、MCP、Skills、知识库 RAG、Office 在线编辑、私有语音识别、文档管理和企业级权限体系整合在一个项目中。
 
@@ -289,6 +289,13 @@ H5 开发地址为 `http://localhost:5174/h5/`，生产环境由同一 Nginx 镜
 - 默认 `local` 向量为离线哈希向量，适合无外部依赖的部署和功能验证；需要语义检索效果时配置 DashScope Embedding。
 - 当前 AgentScope 依赖版本为 `2.1.0-beta2`，并行工具调用兼容问题的跟踪记录见上方已知问题文档。
 - 仓库不包含生产环境数据库、模型密钥和用户上传文件，部署时应使用新的密钥与独立的业务数据。
+## 页面
+![img.png](%E9%A1%B5%E9%9D%A2/img.png)
+![img_1.png](%E9%A1%B5%E9%9D%A2/img_1.png)
+![img_2.png](%E9%A1%B5%E9%9D%A2/img_2.png)
+![img_3.png](%E9%A1%B5%E9%9D%A2/img_3.png)
+![img_4.png](%E9%A1%B5%E9%9D%A2/img_4.png)
+![img_5.png](%E9%A1%B5%E9%9D%A2/img_5.png)
 ## 开源不易,如果觉得可以赏我几两碎银
 ![fa10032f6c677da22b9e6eee8f0b06b2.jpg](fa10032f6c677da22b9e6eee8f0b06b2.jpg)
 ![04e6bc90cc1220bec5c890bf009b1071.jpg](04e6bc90cc1220bec5c890bf009b1071.jpg)
