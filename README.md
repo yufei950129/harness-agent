@@ -289,7 +289,10 @@ H5 开发地址为 `http://localhost:5174/h5/`，生产环境由同一 Nginx 镜
 - 默认 `local` 向量为离线哈希向量，适合无外部依赖的部署和功能验证；需要语义检索效果时配置 DashScope Embedding。
 - 当前 AgentScope 依赖版本为 `2.1.0-beta2`，并行工具调用兼容问题的跟踪记录见上方已知问题文档。
 - 仓库不包含生产环境数据库、模型密钥和用户上传文件，部署时应使用新的密钥与独立的业务数据。
-
+## 开源不易,如果觉得可以赏我几两碎银
+![fa10032f6c677da22b9e6eee8f0b06b2.jpg](fa10032f6c677da22b9e6eee8f0b06b2.jpg)
+![04e6bc90cc1220bec5c890bf009b1071.jpg](04e6bc90cc1220bec5c890bf009b1071.jpg)
+## 不得非法售卖源代码，请尊敬原创作者
 ## 许可证
 
 本项目采用 [Apache License 2.0](LICENSE)。
