@@ -5,7 +5,10 @@
 项目采用前后端分离架构：后端使用 Spring Boot 3.5 + AgentScope Java，桌面前端使用 Vue 3 + TypeScript + Element Plus，移动端 H5 位于 `h5-app/`；生产环境通过 Docker Compose 编排 PostgreSQL、Redis、MinIO、Milvus、Collabora Online、Fun-ASR-Nano 与 Nginx。
 
 ## 功能特性
-
+## 测试环境
+桌面端：https://123.206.126.189/
+手机端h5:https://123.206.126.189/h5/login
+测试账号 ceshi123 ceshi321
 ### 智能对话与 Agent 执行
 
 - **流式对话**：基于 SSE 输出思考过程、工具调用和最终回答，支持历史会话与轨迹查看。
